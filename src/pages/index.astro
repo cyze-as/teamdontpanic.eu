@@ -87,7 +87,7 @@ const auditRows = [
       </p>
       <p class="hero-footnote">
         * "Production" is a state of mind. Try switching the <strong>Brand Identity™</strong> dropdown above
-        for Windows 95 or zero-CSS Times New Roman.
+        for Windows 95, Mac OS 8.6, Mac OS X Aqua, or zero-CSS Times New Roman.
       </p>
       <div class="vertical-pills" aria-label="Target verticals">
         <span class="pill">FinTech</span>
@@ -114,7 +114,8 @@ const auditRows = [
           <span>X</span>
         </span>
       </div>
-      <img src={heroCrap.src} alt={heroCrap.alt} width="1280" height="720" loading="eager" />
+      <img class="crap-img-default" src={heroCrap.src} alt={heroCrap.alt} width="1280" height="720" loading="eager" />
+      <img class="crap-img-win95" src={heroCrap.win95Src} alt={heroCrap.alt} width="480" height="270" loading="lazy" />
       <figcaption class="crap-caption">
         <strong>{heroCrap.badge} · {heroCrap.title}</strong>
         {heroCrap.caption}
@@ -221,7 +222,8 @@ const auditRows = [
             <span>X</span>
           </span>
         </div>
-        <img src={transitCrap.src} alt={transitCrap.alt} width="1280" height="720" loading="lazy" />
+        <img class="crap-img-default" src={transitCrap.src} alt={transitCrap.alt} width="1280" height="720" loading="lazy" />
+        <img class="crap-img-win95" src={transitCrap.win95Src} alt={transitCrap.alt} width="480" height="270" loading="lazy" />
         <figcaption class="crap-caption">
           <strong>{transitCrap.badge} · {transitCrap.title}</strong>
           {transitCrap.caption}
@@ -241,7 +243,8 @@ const auditRows = [
             <span>X</span>
           </span>
         </div>
-        <img src={shuttersCrap.src} alt={shuttersCrap.alt} width="1280" height="720" loading="lazy" />
+        <img class="crap-img-default" src={shuttersCrap.src} alt={shuttersCrap.alt} width="1280" height="720" loading="lazy" />
+        <img class="crap-img-win95" src={shuttersCrap.win95Src} alt={shuttersCrap.alt} width="480" height="270" loading="lazy" />
         <figcaption class="crap-caption">
           <strong>{shuttersCrap.badge} · {shuttersCrap.title}</strong>
           {shuttersCrap.caption}

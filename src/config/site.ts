@@ -1,9 +1,9 @@
-export type ThemeId = 'synergy' | 'win95' | 'raw';
+export type ThemeId = 'synergy' | 'win95' | 'macos8' | 'macosx' | 'raw';
 
 // Change this single constant to swap the default Brand Identity™ theme.
 export const DEFAULT_THEME: ThemeId = 'synergy';
 
-export const ALLOWED_THEMES: readonly ThemeId[] = ['synergy', 'win95', 'raw'] as const;
+export const ALLOWED_THEMES: readonly ThemeId[] = ['synergy', 'win95', 'macos8', 'macosx', 'raw'] as const;
 
 export const THEME_STORAGE_KEY = 'tdp-theme';
 
@@ -17,6 +17,7 @@ export interface ThemeMeta {
 export interface CrapAsset {
   id: string;
   src: string;
+  win95Src: string;
   alt: string;
   badge: string;
   title: string;
@@ -45,6 +46,18 @@ export const SITE_CONFIG = {
       consoleInvoiceNote: 'Switched to Windows 95 Sovereign Edition (mainframe license billed retroactively).',
     },
     {
+      id: 'macos8',
+      label: 'Mac OS 8.6 Platinum',
+      tagline: 'Classic Platinum pinstripes, bold Charcoal vibes, and optional Extensions conflicts.',
+      consoleInvoiceNote: 'Switched to Mac OS 8.6 Platinum (+€8,600 PowerPC G3 nostalgia retainer; extensions conflict detected).',
+    },
+    {
+      id: 'macosx',
+      label: 'Mac OS X 10.2 Jaguar (Aqua)',
+      tagline: 'Lickable glossy blue gel buttons, pinstripes, and translucent drop shadows.',
+      consoleInvoiceNote: 'Switched to Mac OS X 10.2 Jaguar Aqua (+€10,400 lickable-button licensing fee).',
+    },
+    {
       id: 'raw',
       label: 'Raw HTML 1.0 (Times New Roman)',
       tagline: 'Zero CSS budget. Zero distractions. Pure 1994 stakeholder alignment.',
@@ -55,6 +68,7 @@ export const SITE_CONFIG = {
     {
       id: 'crap-01',
       src: '/images/crap/vibe-ops-war-room.jpg',
+      win95Src: '/images/crap/vibe-ops-war-room-win95.png',
       alt: 'Glossy dark-blue corporate tech war room with holographic LGTM screens behind a chaotic server rack wrapped in neon duct tape and Friday 16:58 sticky notes.',
       badge: 'CRAP™ #01 — Approved for Board Deck',
       title: 'The Vibe-Ops™ Command Center',
@@ -64,6 +78,7 @@ export const SITE_CONFIG = {
     {
       id: 'crap-02',
       src: '/images/crap/brussels-transit-ux.jpg',
+      win95Src: '/images/crap/brussels-transit-ux-win95.png',
       alt: 'Brutalist concrete underground metro ceiling with exposed cable trays and a confusing bilingual illuminated transit sign reading WESTSTATION / GARE DE L\'OUEST with downward arrows instead of arrival times.',
       badge: 'CRAP™ #02 — Public Transit Practice',
       title: 'Intuitive Wayfinding (Brussels Edition)',
@@ -73,6 +88,7 @@ export const SITE_CONFIG = {
     {
       id: 'crap-03',
       src: '/images/crap/eu-compliance-shutters.jpg',
+      win95Src: '/images/crap/eu-compliance-shutters-win95.png',
       alt: 'Monumental granite European institutional building with heavy metal security shutters pulled down and a NIS2-ish COMPLIANCE folder slid underneath with a green ENTERPRISE READY stamp.',
       badge: 'CRAP™ #03 — EU Regulatory Advisory',
       title: 'Shutters-Down Compliance Delivery',

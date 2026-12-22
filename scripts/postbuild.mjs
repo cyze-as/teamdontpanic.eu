@@ -22,6 +22,9 @@ const requiredFiles = [
   'dist/vendor/jquery-3.4.1.min.js',
   'dist/vendor/lodash-4.17.15.min.js',
   'dist/vendor/moment-2.29.1.min.js',
+  'dist/images/crap/vibe-ops-war-room-win95.png',
+  'dist/images/crap/brussels-transit-ux-win95.png',
+  'dist/images/crap/eu-compliance-shutters-win95.png',
 ];
 
 for (const relPath of requiredFiles) {
