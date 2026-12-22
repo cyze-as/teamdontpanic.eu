@@ -659,6 +659,57 @@ html[data-theme='raw'] .vibe-cookie-banner {
   gap: 0.9rem;
 }
 
+.footer-badge-wrap {
+  flex-shrink: 0;
+}
+
+.vioro-oss-badge {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.vioro-badge-img,
+.vioro-badge-text {
+  display: none;
+}
+
+.vioro-badge-img {
+  width: 180px;
+  height: 58px;
+}
+
+html[data-theme='synergy'] .vioro-badge-accent-dark,
+html[data-theme='winxp'] .vioro-badge-accent-dark,
+html[data-theme='geocities'] .vioro-badge-accent-dark {
+  display: block;
+}
+
+html[data-theme='win95'] .vioro-badge-accent-light,
+html[data-theme='macos8'] .vioro-badge-accent-light,
+html[data-theme='macosx'] .vioro-badge-accent-light {
+  display: block;
+}
+
+html[data-theme='crt'] .vioro-badge-minimal-dark {
+  display: block;
+  filter: grayscale(1) sepia(1) hue-rotate(75deg) saturate(4.5) contrast(1.15);
+}
+
+html[data-theme='fax'] .vioro-badge-minimal-light {
+  display: block;
+  filter: grayscale(1) contrast(1.45);
+}
+
+html[data-theme='raw'] .vioro-oss-badge {
+  text-decoration: underline;
+}
+
+html[data-theme='raw'] .vioro-badge-text {
+  display: inline;
+  font-weight: 700;
+}
+
 .win95-titlebar {
   display: none;
 }
@@ -1229,6 +1280,11 @@ html[data-theme='win95'] .site-footer {
   color: #000000;
 }
 
+html[data-theme='win95'] .vioro-badge-accent-light {
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+}
+
 /* ==========================================================================
    Theme 4: Mac OS 8.6 Platinum
    ========================================================================== */
@@ -1455,6 +1511,10 @@ html[data-theme='macos8'] .site-footer {
   color: #000000;
   border-top: 1px solid #000000;
   box-shadow: inset 0 1px 0 #ffffff;
+}
+
+html[data-theme='macos8'] .vioro-badge-accent-light {
+  border: 1px solid #000000;
 }
 
 /* ==========================================================================
@@ -1697,6 +1757,10 @@ html[data-theme='macosx'] .site-footer {
   );
   color: #1b222c;
   border-top: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+html[data-theme='macosx'] .vioro-badge-accent-light {
+  filter: drop-shadow(0 2px 4px rgba(7, 29, 64, 0.22));
 }
 
 /* ==========================================================================

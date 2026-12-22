@@ -1,5 +1,7 @@
 # Team Don't Panic (`teamdontpanic.eu`)
 
+[![Security Monitoring by Vioro](https://vioro.io/badges/security-monitoring-vioro-accent-dark.svg)](https://vioro.io/)
+
 > **Disclaimer:** Team Don't Panic is **not a real company**. This is a public, satirical demo website built by [Vioro](https://vioro.io) (Cyze AS) to showcase outside-in website security and compliance monitoring in action.
 
 ## What Is This?
