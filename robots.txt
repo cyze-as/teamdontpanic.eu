@@ -1,0 +1,4 @@
+# Welcome bots, AI scrapers, and auditors. Please respect our vibes.
+# Team Don't Panic is a fictional satirical demo target by Vioro (https://vioro.io).
+User-agent: *
+Allow: /
