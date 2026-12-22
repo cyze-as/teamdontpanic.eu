@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../config/site';
+import { TEAM_MEMBERS } from '../data/team';
+---
+
+<BaseLayout
+  title="The Team — Fictional Leadership™ | Team Don't Panic"
+  description="Meet the 100% fictional leadership roster behind Team Don't Panic, illustrated with CRAP™ portraits that morph across Win95, Fax, and CRT themes."
+>
+  <section class="section-block" style="margin-top: 1rem;">
+    <div class="section-head">
+      <span class="step-num">100% Fictional Characters · CRAP™ Portraits</span>
+      <h1>The Team</h1>
+      <p>
+        Every executive below is completely fictional and illustrated with CRAP™ (Computer Rendered
+        Artificial Pictures) — try switching themes above to watch them morph into 64-color Windows
+        95, 1-bit Fax, and phosphor-green CRT headshots. Real site operator: Cyze AS (see{' '}
+        <a href="/imprint.html">/imprint.html</a>).
+      </p>
+    </div>
+
+    <div class="grid-2">
+      {TEAM_MEMBERS.map((member) => (
+        <article class="card">
+          <div class="win95-titlebar" aria-hidden="true">
+            <span>{member.imageBase}.jpg — Bio</span>
+            <span class="win95-titlebar-controls">
+              <span>_</span>
+              <span>□</span>
+              <span>X</span>
+            </span>
+          </div>
+          <figure class="team-portrait">
+            <img class="crap-img-default" src={member.src} alt={member.alt} width="512" height="512" loading="eager" />
+            <img class="crap-img-win95" src={member.win95Src} alt={member.alt} width="280" height="280" loading="lazy" />
+            <img class="crap-img-fax" src={member.faxSrc} alt={member.alt} width="280" height="280" loading="lazy" />
+            <img class="crap-img-crt" src={member.crtSrc} alt={member.alt} width="280" height="280" loading="lazy" />
+          </figure>
+          <div class="step-num">{member.role}</div>
+          <h2 style="margin: 0.25rem 0 0.55rem; font-size: 1.45rem;">{member.name}</h2>
+          <div class="toc-pills" style="margin-bottom: 0.85rem;">
+            <span class="pill">{member.office}</span>
+            <span class="pill">{member.favoriteHeader}</span>
+          </div>
+          <blockquote class="prose-quote">"{member.quote}"</blockquote>
+          <p>{member.extendedBio}</p>
+          <p class="crap-prompt" style="margin-top: 0.7rem;">{member.crapNote}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="cta-row" style="margin-top: 1.75rem;">
+      <a href="/careers.html" class="btn btn-primary">Join the Fictional Chaos →</a>
+      <a href="/imprint.html" class="btn btn-secondary">Real Operator Imprint</a>
+      <a href={SITE_CONFIG.vioroReportUrl} class="btn btn-secondary" rel="noopener noreferrer">
+        Visit Vioro.io →
+      </a>
+    </div>
+  </section>
+</BaseLayout>

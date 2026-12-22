@@ -326,6 +326,17 @@ html[data-banner-dismissed='1'] .reveal-banner {
   object-fit: cover;
 }
 
+.team-portrait {
+  margin: 0 0 0.85rem;
+  overflow: hidden;
+}
+
+.team-portrait img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
 .crap-img-win95,
 .crap-img-fax,
 .crap-img-crt {
@@ -1165,7 +1176,8 @@ html[data-theme='win95'] .win95-titlebar {
   margin: -1.25rem -1.25rem 0.9rem;
 }
 
-html[data-theme='win95'] .crap-figure img {
+html[data-theme='win95'] .crap-figure img,
+html[data-theme='win95'] .team-portrait img {
   border: 2px solid;
   border-color: #808080 #ffffff #ffffff #808080;
 }
@@ -1437,7 +1449,8 @@ html[data-theme='macos8'] .win95-titlebar::after {
   );
 }
 
-html[data-theme='macos8'] .crap-figure img {
+html[data-theme='macos8'] .crap-figure img,
+html[data-theme='macos8'] .team-portrait img {
   border-bottom: 1px solid #000000;
 }
 
@@ -2205,7 +2218,8 @@ html[data-theme='fax'] .section-head {
   padding: 1.25rem;
 }
 
-html[data-theme='fax'] .crap-figure img {
+html[data-theme='fax'] .crap-figure img,
+html[data-theme='fax'] .team-portrait img {
   border-bottom: 1px solid #141412;
 }
 
@@ -2348,7 +2362,8 @@ html[data-theme='crt'] .section-head {
   padding: 1.25rem;
 }
 
-html[data-theme='crt'] .crap-figure img {
+html[data-theme='crt'] .crap-figure img,
+html[data-theme='crt'] .team-portrait img {
   border-bottom: 1px solid #22b548;
 }
 

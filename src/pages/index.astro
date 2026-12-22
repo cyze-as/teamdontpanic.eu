@@ -4,6 +4,7 @@ import FridayDeployWidget from '../components/FridayDeployWidget';
 import ServiceTiers from '../components/ServiceTiers';
 import Nis2VibeGenerator from '../components/Nis2VibeGenerator';
 import { SITE_CONFIG } from '../config/site';
+import { TEAM_MEMBERS } from '../data/team';
 
 const heroCrap = SITE_CONFIG.crapAssets[0];
 const transitCrap = SITE_CONFIG.crapAssets[1];
@@ -334,6 +335,46 @@ const auditRows = [
         </p>
         <div class="quote-author">— Jean-Luc B., Hypothetical Compliance Sponsor</div>
       </blockquote>
+    </div>
+  </section>
+
+  <section id="team" class="section-block" aria-labelledby="team-heading">
+    <div class="section-head">
+      <span class="step-num">100% Fictional Characters · CRAP™ Headshots</span>
+      <h2 id="team-heading">Meet Our Fictional Leadership™</h2>
+      <p>
+        Nobody pictured below exists — all four are satirical personas with computer-rendered
+        portraits that adapt to Windows 95, DIN A4 Fax, and AS/400 CRT themes. Real operator: Cyze
+        AS (<a href="/imprint.html">/imprint.html</a>).
+      </p>
+    </div>
+
+    <div class="grid-4">
+      {TEAM_MEMBERS.map((member) => (
+        <article class="card">
+          <div class="win95-titlebar" aria-hidden="true">
+            <span>{member.id}.bmp</span>
+            <span class="win95-titlebar-controls">
+              <span>_</span>
+              <span>□</span>
+              <span>X</span>
+            </span>
+          </div>
+          <figure class="team-portrait">
+            <img class="crap-img-default" src={member.src} alt={member.alt} width="512" height="512" loading="lazy" />
+            <img class="crap-img-win95" src={member.win95Src} alt={member.alt} width="280" height="280" loading="lazy" />
+            <img class="crap-img-fax" src={member.faxSrc} alt={member.alt} width="280" height="280" loading="lazy" />
+            <img class="crap-img-crt" src={member.crtSrc} alt={member.alt} width="280" height="280" loading="lazy" />
+          </figure>
+          <h3 style="margin-top: 0;">{member.name}</h3>
+          <div class="step-num" style="margin-bottom: 0.45rem;">{member.role}</div>
+          <p style="font-size: 0.88rem; font-style: italic;">"{member.quote}"</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="cta-row" style="margin-top: 1.25rem;">
+      <a href="/team.html" class="btn btn-secondary">Meet the full fictional team on /team.html →</a>
     </div>
   </section>
 

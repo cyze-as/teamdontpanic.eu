@@ -23,6 +23,7 @@ for (const copy of explicitCopies) {
 
 const requiredFiles = [
   'dist/index.html',
+  'dist/team.html',
   'dist/manifesto.html',
   'dist/blog.html',
   'dist/careers.html',
@@ -58,6 +59,22 @@ const requiredFiles = [
   'dist/images/crap/vibe-ops-war-room-crt.png',
   'dist/images/crap/brussels-transit-ux-crt.png',
   'dist/images/crap/eu-compliance-shutters-crt.png',
+  'dist/images/team/dieter-vibe-schmidt.jpg',
+  'dist/images/team/dieter-vibe-schmidt-win95.png',
+  'dist/images/team/dieter-vibe-schmidt-fax.png',
+  'dist/images/team/dieter-vibe-schmidt-crt.png',
+  'dist/images/team/chantal-de-vries.jpg',
+  'dist/images/team/chantal-de-vries-win95.png',
+  'dist/images/team/chantal-de-vries-fax.png',
+  'dist/images/team/chantal-de-vries-crt.png',
+  'dist/images/team/sven-ole-lindqvist.jpg',
+  'dist/images/team/sven-ole-lindqvist-win95.png',
+  'dist/images/team/sven-ole-lindqvist-fax.png',
+  'dist/images/team/sven-ole-lindqvist-crt.png',
+  'dist/images/team/clippy-9000.jpg',
+  'dist/images/team/clippy-9000-win95.png',
+  'dist/images/team/clippy-9000-fax.png',
+  'dist/images/team/clippy-9000-crt.png',
 ];
 
 for (const relPath of requiredFiles) {

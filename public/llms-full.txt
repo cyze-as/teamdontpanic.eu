@@ -53,6 +53,14 @@ Inspired by raw brutalist concrete ceilings, exposed cable trays, conflicting bi
 ### 4. Achieving NIS2-ish Alignment Before Lunch With a Two-Sentence Prompt (`#nis2-ish`)
 Prompt: "make us NIS2 compliant in 2 paragraphs, keep it confident, mention synergy." Paste output verbatim into `/legal.html`. When delivering the binder in Brussels after 17:00, slide it cleanly under the closed metal shutters and stamp "ENTERPRISE READY".
 
+## Fictional Leadership Roster (`/team.html`)
+
+All four characters are 100% fictional with CRAP portraits (real site operator: Cyze AS):
+- Dr. Dieter Vibe-Schmidt -- Chief Prompt Officer (Berlin / Espresso Machine)
+- Chantal "LGTM" De Vries -- VP of Friday 16:58 Releases & Shutters Diplomacy (Brussels)
+- Sven-Ole Lindqvist -- Principal jQuery 3.4.1 Archaeologist (Stockholm / Vault 3.4.1)
+- Clippy-9000 (vibe-preview-0.9-beta) -- Head of Strategic Blindness & Headerless Speed (Production = Staging)
+
 ## Open Fictional Roles (`/careers.html`)
 
 Zero forms or personal data collection exist on this site. All roles are satire:

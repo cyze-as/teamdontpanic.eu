@@ -32,5 +32,6 @@ ErrorDocument 404 /404.html
   RewriteRule ^blog/?$ /blog.html [R=301,L]
   RewriteRule ^careers/?$ /careers.html [R=301,L]
   RewriteRule ^changelog/?$ /changelog.html [R=301,L]
+  RewriteRule ^team/?$ /team.html [R=301,L]
   RewriteRule ^imprint/?$ /imprint.html [R=301,L]
 </IfModule>

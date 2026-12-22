@@ -4,10 +4,7 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const crapDir = resolve(rootDir, 'public/images/crap');
 
-const WIDTH = 480;
-const HEIGHT = 270;
 const WIN95_LEVELS = [0, 85, 170, 255];
 const WIN95_SPREAD = 255 / (WIN95_LEVELS.length - 1);
 
@@ -28,7 +25,15 @@ const BAYER_4X4 = [
   [15, 7, 13, 5],
 ];
 
-const bases = ['vibe-ops-war-room', 'brussels-transit-ux', 'eu-compliance-shutters'];
+const jobs = [
+  { dir: 'public/images/crap', base: 'vibe-ops-war-room', width: 480, height: 270 },
+  { dir: 'public/images/crap', base: 'brussels-transit-ux', width: 480, height: 270 },
+  { dir: 'public/images/crap', base: 'eu-compliance-shutters', width: 480, height: 270 },
+  { dir: 'public/images/team', base: 'dieter-vibe-schmidt', width: 280, height: 280 },
+  { dir: 'public/images/team', base: 'chantal-de-vries', width: 280, height: 280 },
+  { dir: 'public/images/team', base: 'sven-ole-lindqvist', width: 280, height: 280 },
+  { dir: 'public/images/team', base: 'clippy-9000', width: 280, height: 280 },
+];
 
 function clampByte(value) {
   return Math.max(0, Math.min(255, value));
@@ -47,14 +52,15 @@ function quantizeNearest(value, levels) {
   return nearest;
 }
 
-for (const base of bases) {
-  const srcPath = resolve(crapDir, `${base}.jpg`);
+for (const job of jobs) {
+  const dirPath = resolve(rootDir, job.dir);
+  const srcPath = resolve(dirPath, `${job.base}.jpg`);
   if (!existsSync(srcPath)) {
     throw new Error(`Missing source image: ${srcPath}`);
   }
 
   const { data, info } = await sharp(srcPath)
-    .resize(WIDTH, HEIGHT, { fit: 'cover' })
+    .resize(job.width, job.height, { fit: 'cover' })
     .removeAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true });
@@ -72,13 +78,11 @@ for (const base of bases) {
       const g = data[idx + 1];
       const b = data[idx + 2];
 
-      // Win95 / GeoCities: 64-color RGB ordered dither
       const win95Offset = bayerNorm * WIN95_SPREAD;
       win95Out[idx] = quantizeNearest(clampByte(r + win95Offset), WIN95_LEVELS);
       win95Out[idx + 1] = quantizeNearest(clampByte(g + win95Offset), WIN95_LEVELS);
       win95Out[idx + 2] = quantizeNearest(clampByte(b + win95Offset), WIN95_LEVELS);
 
-      // DIN A4 Behörden-Fax: 1-bit monochrome ink/paper halftone
       const lum = 0.299 * r + 0.587 * g + 0.114 * b;
       const faxContrasted = clampByte((lum - 128) * 1.25 + 132);
       const faxColor = faxContrasted + bayerNorm * 200 >= 128 ? FAX_PAPER : FAX_INK;
@@ -86,7 +90,6 @@ for (const base of bases) {
       faxOut[idx + 1] = faxColor[1];
       faxOut[idx + 2] = faxColor[2];
 
-      // AS/400 CRT: 4-shade phosphor green ordered dither
       const crtAdjusted = clampByte(lum + bayerNorm * 85);
       const crtIdx = Math.min(3, Math.floor((crtAdjusted / 256) * 4));
       const crtColor = CRT_PALETTE[crtIdx];
@@ -98,15 +101,15 @@ for (const base of bases) {
 
   await sharp(win95Out, { raw: { width: info.width, height: info.height, channels: 3 } })
     .png({ palette: true, colours: 64, compressionLevel: 9 })
-    .toFile(resolve(crapDir, `${base}-win95.png`));
+    .toFile(resolve(dirPath, `${job.base}-win95.png`));
 
   await sharp(faxOut, { raw: { width: info.width, height: info.height, channels: 3 } })
     .png({ palette: true, colours: 2, compressionLevel: 9 })
-    .toFile(resolve(crapDir, `${base}-fax.png`));
+    .toFile(resolve(dirPath, `${job.base}-fax.png`));
 
   await sharp(crtOut, { raw: { width: info.width, height: info.height, channels: 3 } })
     .png({ palette: true, colours: 4, compressionLevel: 9 })
-    .toFile(resolve(crapDir, `${base}-crt.png`));
+    .toFile(resolve(dirPath, `${job.base}-crt.png`));
 
-  console.log(`Generated ${base}-{win95,fax,crt}.png (${info.width}x${info.height})`);
+  console.log(`Generated ${job.dir}/${job.base}-{win95,fax,crt}.png (${info.width}x${info.height})`);
 }

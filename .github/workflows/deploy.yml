@@ -41,6 +41,7 @@ jobs:
           set -euo pipefail
           for f in \
             dist/index.html \
+            dist/team.html \
             dist/manifesto.html \
             dist/blog.html \
             dist/careers.html \
