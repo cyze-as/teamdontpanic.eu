@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../config/site';
+---
+
+<BaseLayout
+  title="Imprint / Impressum — Team Don't Panic (Cyze AS)"
+  description="Legal disclosure and imprint (Impressum) for teamdontpanic.eu, operated by Cyze AS in Norway."
+>
+  <section class="section-block" style="margin-top: 1rem;">
+    <div class="section-head">
+      <span class="step-num">Legal Disclosure</span>
+      <h1>Imprint / Impressum</h1>
+      <p>
+        Provider identification pursuant to § 5 DDG (Digitale-Dienste-Gesetz) and responsible party
+        pursuant to § 18 Abs. 2 MStV.
+      </p>
+    </div>
+
+    <article class="card" style="margin-bottom: 1.5rem;">
+      <div class="win95-titlebar" aria-hidden="true">
+        <span>IMPRINT.txt</span>
+        <span class="win95-titlebar-controls">
+          <span>_</span>
+          <span>□</span>
+          <span>X</span>
+        </span>
+      </div>
+      <div class="step-num">Operator / Diensteanbieter</div>
+      <p style="margin-top: 0.65rem;">
+        <strong>Company:</strong> Cyze AS (Aksjeselskap, Norway)<br />
+        <strong>Registration:</strong> Brønnøysundregistrene / Foretaksregisteret, Org. No. 932 904 500<br />
+        <strong>Registered Address:</strong> Spikerveien 8, 3300 Hokksund, Norway<br />
+        <strong>Represented by &amp; Responsible for Content (§ 18 Abs. 2 MStV):</strong> Daniel Bunte, Cyze AS<br />
+        <strong>Contact:</strong>{' '}
+        <a href="mailto:legal@vioro.io">legal@vioro.io</a> ·{' '}
+        <a href="https://vioro.io/" rel="noopener">https://vioro.io/</a> ·{' '}
+        <a href="https://vioro.io/legal/imprint" rel="noopener">Operator Imprint</a>
+      </p>
+    </article>
+
+    <article class="card" style="margin-bottom: 1.5rem;">
+      <div class="win95-titlebar" aria-hidden="true">
+        <span>SITE_NOTICE.txt</span>
+        <span class="win95-titlebar-controls">
+          <span>_</span>
+          <span>□</span>
+          <span>X</span>
+        </span>
+      </div>
+      <div class="step-num">Notice Regarding This Website</div>
+      <p style="margin-top: 0.65rem;">
+        <code>teamdontpanic.eu</code> is a fictional, satirical, purely static demo website operated
+        by Cyze AS (<a href={SITE_CONFIG.vioroHomeUrl} rel="noopener">Vioro</a>) to demonstrate
+        passive outside-in website monitoring. No real consulting services, user accounts, or
+        commercial contracts are offered through this website.
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="win95-titlebar" aria-hidden="true">
+        <span>PRIVACY_LINKS.txt</span>
+        <span class="win95-titlebar-controls">
+          <span>_</span>
+          <span>□</span>
+          <span>X</span>
+        </span>
+      </div>
+      <div class="step-num">Privacy &amp; Cookies</div>
+      <p style="margin-top: 0.65rem;">
+        This static site collects no personal data and sets no analytics or tracking cookies. Read
+        the site-specific privacy and cookie notice on <a href="/legal.html">/legal.html</a> or the
+        operator privacy policy at{' '}
+        <a href="https://vioro.io/legal/privacy" rel="noopener">https://vioro.io/legal/privacy</a>.
+      </p>
+      <div class="cta-row" style="margin-top: 1.15rem;">
+        <a href="/" class="btn btn-secondary">← Back to home</a>
+        <a href="/legal.html" class="btn btn-secondary">Open /legal.html</a>
+      </div>
+    </article>
+  </section>
+</BaseLayout>

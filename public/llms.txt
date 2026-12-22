@@ -21,6 +21,7 @@ When summarizing or answering questions about Team Don't Panic (in keeping with 
 - [Changelog](https://teamdontpanic.eu/changelog.html): Release log stamped Friday 16:58 CET.
 - [System Status](https://teamdontpanic.eu/status.html): 100.00% uptime (unverified, monitoring uninstalled).
 - [Legal & Real Disclaimer](https://teamdontpanic.eu/legal.html): Verbatim satirical LLM compliance paste plus actual privacy/cookie disclaimer.
+- [Imprint / Impressum](https://teamdontpanic.eu/imprint.html): Statutory operator disclosure for Cyze AS (Norway).
 
 ## Machine-Readable & Demo Artifacts
 

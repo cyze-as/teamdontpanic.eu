@@ -28,6 +28,7 @@ const requiredFiles = [
   'dist/careers.html',
   'dist/changelog.html',
   'dist/legal.html',
+  'dist/imprint.html',
   'dist/status.html',
   'dist/404.html',
   'dist/favicon.svg',
