@@ -1,0 +1,108 @@
+name: Build and Deploy Static Site
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static site
+        run: npm run build
+
+      - name: Verify build artifacts
+        run: |
+          set -euo pipefail
+          for f in \
+            dist/index.html \
+            dist/legal.html \
+            dist/404.html \
+            dist/.htaccess \
+            dist/robots.txt \
+            dist/vendor/jquery-3.4.1.min.js \
+            dist/vendor/lodash-4.17.15.min.js \
+            dist/vendor/moment-2.29.1.min.js; do
+            test -f "$f" || { echo "Missing required file: $f"; exit 1; }
+          done
+          ls dist/_astro/*.js.map >/dev/null 2>&1 || { echo "Missing exposed source maps in dist/_astro/"; exit 1; }
+          grep -q "Astro v5.12.9" dist/index.html || { echo "Expected Astro v5.12.9 generator tag"; exit 1; }
+          test ! -f dist/.well-known/security.txt || { echo "security.txt should remain intentionally absent"; exit 1; }
+          echo "All static build artifact checks passed."
+
+      - name: Deploy dist/ via rsync over SSH/SFTP
+        if: github.event_name != 'pull_request'
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+
+          if [[ -z "${DEPLOY_HOST}" || -z "${DEPLOY_USER}" || -z "${DEPLOY_SSH_KEY}" ]]; then
+            msg="Deployment skipped: configure repository secrets DEPLOY_HOST, DEPLOY_USER, and DEPLOY_SSH_KEY (optional: DEPLOY_PORT, DEPLOY_PATH, DEPLOY_KNOWN_HOSTS)."
+            if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+              echo "::error::${msg}"
+              exit 1
+            fi
+            echo "${msg}" | tee -a "${GITHUB_STEP_SUMMARY}"
+            exit 0
+          fi
+
+          PORT="${DEPLOY_PORT:-22}"
+          TARGET_PATH="${DEPLOY_PATH:-/httpdocs}"
+          TARGET_PATH="${TARGET_PATH%/}"
+
+          mkdir -p "${HOME}/.ssh"
+          chmod 700 "${HOME}/.ssh"
+
+          KEY_FILE="${HOME}/.ssh/deploy_key"
+          KNOWN_HOSTS_FILE="${HOME}/.ssh/known_hosts"
+          cleanup() {
+            rm -f "${KEY_FILE}"
+          }
+          trap cleanup EXIT
+
+          printf '%s\n' "${DEPLOY_SSH_KEY}" > "${KEY_FILE}"
+          chmod 600 "${KEY_FILE}"
+
+          if [[ -n "${DEPLOY_KNOWN_HOSTS}" ]]; then
+            printf '%s\n' "${DEPLOY_KNOWN_HOSTS}" > "${KNOWN_HOSTS_FILE}"
+          else
+            ssh-keyscan -p "${PORT}" -H "${DEPLOY_HOST}" > "${KNOWN_HOSTS_FILE}"
+          fi
+          chmod 644 "${KNOWN_HOSTS_FILE}"
+
+          rsync -rltDvz --no-perms --omit-dir-times --delete \
+            --filter='P .well-known/acme-challenge/' \
+            --filter='P .well-known/acme-challenge/**' \
+            -e "ssh -i ${KEY_FILE} -p ${PORT} -o StrictHostKeyChecking=yes -o UserKnownHostsFile=${KNOWN_HOSTS_FILE}" \
+            dist/ "${DEPLOY_USER}@${DEPLOY_HOST}:${TARGET_PATH}/"

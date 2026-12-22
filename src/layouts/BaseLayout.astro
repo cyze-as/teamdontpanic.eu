@@ -1,0 +1,130 @@
+---
+import '../styles/themes.css';
+import { DEFAULT_THEME, SITE_CONFIG } from '../config/site';
+import ThemeSwitcher from '../components/ThemeSwitcher';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Team Don't Panic — Europe's #1 Vibe-Coded Software Consultancy",
+  description = "Production-Ready* Software at the Speed of Prompting. Fictional satirical demo website by Vioro showcasing safe, passive outside-in misconfigurations.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-theme={DEFAULT_THEME}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+
+    <!--
+      ======================================================================
+      TEAM DON'T PANIC (teamdontpanic.eu) — OFFICIAL ARCHITECTURE DOCS
+      ======================================================================
+      - HTTP security headers (CSP, HSTS, X-Content-Type-Options, etc.)
+        were intentionally omitted to save approximately 0.002 ms.
+      - Source maps are publicly served for "open-source transparency".
+      - Legacy static JS libraries (jQuery 3.4.1, Lodash 4.17.15,
+        Moment 2.29.1) are loaded purely for nostalgia and demo scans.
+      - Synthetic demo key (NOT A REAL SECRET):
+          TDP_DEMO_NOT_A_REAL_KEY_0000_VIBE_OPS_2026
+      - Real product: https://vioro.io
+      ======================================================================
+    -->
+
+    <script is:inline>
+      (function () {
+        var allowed = ['synergy', 'win95', 'raw'];
+        var theme = 'synergy';
+        try {
+          var param = new URLSearchParams(window.location.search).get('theme');
+          if (param && allowed.indexOf(param) !== -1) {
+            theme = param;
+            window.localStorage.setItem('tdp-theme', param);
+          } else {
+            var saved = window.localStorage.getItem('tdp-theme');
+            if (saved && allowed.indexOf(saved) !== -1) {
+              theme = saved;
+            }
+          }
+        } catch (err) {
+          // Storage disabled — stick with default theme.
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+
+    <!-- Deliberately outdated, unused static vendor libraries (never called on user input) -->
+    <script defer src="/vendor/jquery-3.4.1.min.js"></script>
+    <script defer src="/vendor/lodash-4.17.15.min.js"></script>
+    <script defer src="/vendor/moment-2.29.1.min.js"></script>
+  </head>
+  <body>
+    <!--
+      TODO(daniel): move staging environment off production before Monday.
+      UPDATE: it's Friday 16:58 CET. Closing laptop. Don't panic.
+    -->
+
+    <div class="reveal-banner" role="region" aria-label="Demo site disclaimer">
+      <div class="reveal-banner-inner">
+        <p class="reveal-copy">
+          <strong>Not a real company</strong> — Team Don't Panic is a satirical demo target by Vioro.
+          Vibe-code all you want — just know what actually hits your visitors' browsers.
+        </p>
+        <a class="btn btn-primary btn-compact" href={SITE_CONFIG.vioroReportUrl} rel="noopener noreferrer">
+          See this site on Vioro →
+        </a>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a href="/" class="brand-link">
+          <span class="brand-badge" aria-hidden="true">DP</span>
+          <span>Team Don't Panic</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/#vibe-ops">Vibe-Ops</a>
+          <a href="/#services">Services</a>
+          <a href="/#case-studies">Case Studies</a>
+          <a href="/#crap-gallery">CRAP™</a>
+          <a href="/legal.html">/legal.html</a>
+        </nav>
+
+        <ThemeSwitcher client:load />
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div>
+          <strong>Team Don't Panic (teamdontpanic.eu)</strong> — Fictional satirical consultancy operated as a
+          public, purely static outside-in monitoring demo by Cyze AS (<a href={SITE_CONFIG.vioroHomeUrl}>Vioro</a>).
+          No backend, no database, no real user accounts, and no real credentials.
+        </div>
+        <div class="footer-links">
+          <a href="/legal.html">NIS2-ish &amp; Real Disclaimer</a>
+          <a href="/robots.txt">robots.txt</a>
+          <a href={SITE_CONFIG.repoUrl} rel="noopener noreferrer">Public Source Repo</a>
+          <a href={SITE_CONFIG.vioroHomeUrl} rel="noopener noreferrer">Vioro.io</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      import '../scripts/devtools-easter-eggs';
+    </script>
+  </body>
+</html>

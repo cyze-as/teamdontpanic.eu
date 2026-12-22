@@ -1,0 +1,25 @@
+# Team Don't Panic (teamdontpanic.eu) — Static Apache config
+#
+# INTENTIONALLY OMITTED for this passive outside-in monitoring demo:
+#   - Content-Security-Policy
+#   - Strict-Transport-Security
+#   - X-Content-Type-Options
+#   - Referrer-Policy
+#   - Permissions-Policy
+#   - X-Frame-Options
+# Do NOT "fix" or harden these headers unless explicitly asked.
+
+<IfModule mod_headers.c>
+  Header set X-Security-Strategy "Just-Do-It"
+  Header set X-Powered-By "Vibes/0.9-beta"
+  Header set X-Real-Product "https://vioro.io"
+  Header set X-Deploy-Schedule "Friday-1658-CET"
+  Header set X-Code-Review "LGTM"
+</IfModule>
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^legal/?$ /legal.html [R=301,L]
+</IfModule>

@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../config/site';
+---
+
+<BaseLayout title="404 — Shipped Without Staging | Team Don't Panic">
+  <section class="section-block" style="margin-top: 2rem;">
+    <article class="card">
+      <div class="win95-titlebar" aria-hidden="true">
+        <span>404_NOT_FOUND.exe</span>
+        <span class="win95-titlebar-controls">
+          <span>_</span>
+          <span>□</span>
+          <span>X</span>
+        </span>
+      </div>
+      <div class="step-num">Error 404 · Works on My Laptop</div>
+      <h1 style="margin: 0.4rem 0 0.75rem; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1;">
+        404 — Page Not Found (Probably Shipped Without Staging)
+      </h1>
+      <p style="max-width: 62ch;">
+        The AI definitely said "Great catch, fixed!" right before we deployed this link on Friday
+        at 16:58. Don't panic — what could possibly go wrong?
+      </p>
+      <div class="cta-row" style="margin-top: 1.35rem;">
+        <a href="/" class="btn btn-primary">Return to Homepage</a>
+        <a href="/legal.html" class="btn btn-secondary">Inspect /legal.html</a>
+        <a href={SITE_CONFIG.vioroHomeUrl} class="btn btn-secondary" rel="noopener noreferrer">
+          Visit Vioro.io →
+        </a>
+      </div>
+    </article>
+  </section>
+</BaseLayout>

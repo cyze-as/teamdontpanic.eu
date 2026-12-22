@@ -1,0 +1,356 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FridayDeployWidget from '../components/FridayDeployWidget';
+import ServiceTiers from '../components/ServiceTiers';
+import Nis2VibeGenerator from '../components/Nis2VibeGenerator';
+import { SITE_CONFIG } from '../config/site';
+
+const heroCrap = SITE_CONFIG.crapAssets[0];
+const transitCrap = SITE_CONFIG.crapAssets[1];
+const shuttersCrap = SITE_CONFIG.crapAssets[2];
+
+const vibeOpsSteps = [
+  {
+    num: '01',
+    title: 'Prompt & Pray',
+    body: 'Turn a 2-sentence Slack message into a live enterprise app before lunch. Requirements are just premature constraints.',
+  },
+  {
+    num: '02',
+    title: 'LGTM-Driven Development',
+    body: 'Code review is a bottleneck. If the AI cheerfully replies "Great catch, fixed!", we merge and celebrate synergy.',
+  },
+  {
+    num: '03',
+    title: 'Friday 16:58 Releases',
+    body: 'Staging environments are just fear with a cloud bill. Ship directly to production and test comfortably on customers.',
+  },
+  {
+    num: '04',
+    title: 'Strategic Blindness',
+    body: 'If you never monitor production from the outside, your executive slide deck truthfully reports zero known incidents.',
+  },
+];
+
+const auditRows = [
+  {
+    feature: 'Missing HTTP security headers',
+    detail: 'Content-Security-Policy, Strict-Transport-Security, X-Content-Type-Options, Referrer-Policy intentionally omitted in .htaccess.',
+    status: 'Passive demo posture',
+  },
+  {
+    feature: 'Custom joke headers',
+    detail: 'X-Security-Strategy: Just-Do-It, X-Powered-By: Vibes/0.9-beta, X-Real-Product: https://vioro.io.',
+    status: 'Benign response metadata',
+  },
+  {
+    feature: 'Exposed source maps',
+    detail: 'Vite emits public .js.map files alongside client bundles in /_astro/.',
+    status: 'Static transparency demo',
+  },
+  {
+    feature: 'Outdated static JS libraries',
+    detail: 'Unused jQuery 3.4.1, Lodash 4.17.15, and Moment 2.29.1 served from /vendor/ — plus intentionally pinned Astro 5.12.9 & React 19.0.0.',
+    status: 'Zero backend / static only',
+  },
+  {
+    feature: 'Synthetic canary configuration',
+    detail: 'Unmistakably fake demo strings in window.__TEAM_DONT_PANIC_CONFIG__ and DevTools console logs.',
+    status: 'Zero real secrets',
+  },
+  {
+    feature: 'Open crawling & missing security.txt',
+    detail: 'robots.txt allows all crawlers (Allow: /) and /.well-known/security.txt is intentionally absent.',
+    status: 'Ready for outside-in scans',
+  },
+];
+---
+
+<BaseLayout>
+  <section class="hero-grid" aria-labelledby="hero-title">
+    <div class="hero-copy-box">
+      <div class="win95-titlebar" aria-hidden="true">
+        <span>Team_Dont_Panic_PitchDeck_v9_FINAL_FINAL.ppt</span>
+        <span class="win95-titlebar-controls">
+          <span>_</span>
+          <span>□</span>
+          <span>X</span>
+        </span>
+      </div>
+      <span class="pill eyebrow-pill">Europe's #1 Vibe-Coded Software Consultancy</span>
+      <h1 id="hero-title" class="hero-title">
+        Production-Ready* Software at the Speed of Prompting.
+      </h1>
+      <p class="hero-subtitle">
+        Don't panic — what could possibly go wrong? We help ambitious European enterprises turn
+        ambiguous Friday afternoon vibes into live static artifacts with maximum confidence.
+      </p>
+      <p class="hero-footnote">
+        * "Production" is a state of mind. Try switching the <strong>Brand Identity™</strong> dropdown above
+        for Windows 95 or zero-CSS Times New Roman.
+      </p>
+      <div class="vertical-pills" aria-label="Target verticals">
+        <span class="pill">FinTech</span>
+        <span class="pill">Public Transit</span>
+        <span class="pill">Healthcare</span>
+        <span class="pill">EU Institutions</span>
+      </div>
+      <div class="cta-row">
+        <a href={SITE_CONFIG.vioroReportUrl} class="btn btn-primary" rel="noopener noreferrer">
+          Inspect live posture on Vioro
+        </a>
+        <a href="#vibe-ops" class="btn btn-secondary">
+          Explore Vibe-Ops™
+        </a>
+      </div>
+    </div>
+
+    <figure class="crap-figure">
+      <div class="win95-titlebar" aria-hidden="true">
+        <span>{heroCrap.id}.jpg — Paint</span>
+        <span class="win95-titlebar-controls">
+          <span>_</span>
+          <span>□</span>
+          <span>X</span>
+        </span>
+      </div>
+      <img src={heroCrap.src} alt={heroCrap.alt} width="1280" height="720" loading="eager" />
+      <figcaption class="crap-caption">
+        <strong>{heroCrap.badge} · {heroCrap.title}</strong>
+        {heroCrap.caption}
+        <span class="crap-prompt">CRAP™ (Computer Rendered Artificial Picture) — {heroCrap.promptNote}</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="kpi-strip" aria-label="Key consulting metrics">
+    <div class="kpi-card">
+      <div class="kpi-value">0 Known Incidents*</div>
+      <div class="kpi-label">*Zero monitoring installed</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-value">0.002 ms Saved</div>
+      <div class="kpi-label">Deleted CSP &amp; HSTS headers</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-value">37 Scripts</div>
+      <div class="kpi-label">Vendored with emotional attachment</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-value">16:58 CET</div>
+      <div class="kpi-label">Peak weekly deployment energy</div>
+    </div>
+  </section>
+
+  <section id="vibe-ops" class="section-block">
+    <div class="section-head">
+      <span class="step-num">Proprietary Methodology</span>
+      <h2>
+        The 4-Step Vibe-Ops™ Framework
+        <span class="synergy-crack lgtm-stamp">LGTM!</span>
+      </h2>
+      <p>
+        Engineered in Brussels and Berlin to eliminate inconvenient friction between an executive
+        prompt and a public DNS record.
+      </p>
+    </div>
+
+    <div class="grid-4">
+      {vibeOpsSteps.map((step) => (
+        <article class="card">
+          <div class="win95-titlebar" aria-hidden="true">
+            <span>step_{step.num}.txt</span>
+            <span class="win95-titlebar-controls">
+              <span>_</span>
+              <span>□</span>
+              <span>X</span>
+            </span>
+          </div>
+          <div class="step-num">Step {step.num}</div>
+          <h3>{step.title}</h3>
+          <p>{step.body}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="deploy-simulator" class="section-block">
+    <div class="section-head">
+      <span class="step-num">Interactive Demo</span>
+      <h2>
+        Friday 16:58 Release Console
+        <span class="synergy-crack todo-sticker">TODO: fix z-index before client demo</span>
+      </h2>
+      <p>
+        No staging servers were harmed in the making of this countdown. Every click runs strictly
+        in your browser — zero network requests, zero real deploys.
+      </p>
+    </div>
+    <FridayDeployWidget client:load />
+  </section>
+
+  <section id="services" class="section-block">
+    <div class="section-head">
+      <span class="step-num">Fictional Engagement Tiers</span>
+      <h2>Transparent, Retainer-Forward Pricing</h2>
+      <p>
+        Choose the exact velocity of questionable engineering decisions that best aligns with your
+        quarterly board narrative.
+      </p>
+    </div>
+    <ServiceTiers client:visible />
+  </section>
+
+  <section id="case-studies" class="section-block">
+    <div class="section-head">
+      <span class="step-num">Field Research &amp; Case Studies</span>
+      <h2>European Infrastructure, Unfiltered</h2>
+      <p>
+        Real-world signage, institutional shutters, and headerless static sites — translated straight
+        into enterprise consulting inspiration.
+      </p>
+    </div>
+
+    <div id="crap-gallery" class="grid-2">
+      <figure class="crap-figure">
+        <div class="win95-titlebar" aria-hidden="true">
+          <span>{transitCrap.id}.jpg</span>
+          <span class="win95-titlebar-controls">
+            <span>_</span>
+            <span>□</span>
+            <span>X</span>
+          </span>
+        </div>
+        <img src={transitCrap.src} alt={transitCrap.alt} width="1280" height="720" loading="lazy" />
+        <figcaption class="crap-caption">
+          <strong>{transitCrap.badge} · {transitCrap.title}</strong>
+          {transitCrap.caption}
+          <span class="crap-prompt">
+            Conflicting bilingual station names (1 WESTSTATION / Gare de l'Ouest), ↓↓ instead of
+            minutes, microscopic 45° maps, exposed cable trays, raw concrete bunker ceiling.
+          </span>
+        </figcaption>
+      </figure>
+
+      <figure class="crap-figure">
+        <div class="win95-titlebar" aria-hidden="true">
+          <span>{shuttersCrap.id}.jpg</span>
+          <span class="win95-titlebar-controls">
+            <span>_</span>
+            <span>□</span>
+            <span>X</span>
+          </span>
+        </div>
+        <img src={shuttersCrap.src} alt={shuttersCrap.alt} width="1280" height="720" loading="lazy" />
+        <figcaption class="crap-caption">
+          <strong>{shuttersCrap.badge} · {shuttersCrap.title}</strong>
+          {shuttersCrap.caption}
+          <span class="crap-prompt">
+            Read the resulting copy-pasted compliance policy at <a href="/legal.html">/legal.html</a>.
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <article class="card card-tilted-alt" style="margin-top: 1.25rem;">
+      <div class="win95-titlebar" aria-hidden="true">
+        <span>headerless_benchmark.doc</span>
+        <span class="win95-titlebar-controls">
+          <span>_</span>
+          <span>□</span>
+          <span>X</span>
+        </span>
+      </div>
+      <div class="step-num">Case Study #03 — Performance Engineering</div>
+      <h3>Headerless Static Hosting: Saving 0.002 ms Per Request</h3>
+      <p>
+        By stripping <code>Content-Security-Policy</code>, <code>Strict-Transport-Security</code>,
+        <code>X-Content-Type-Options</code>, and <code>Referrer-Policy</code>, our pages travel
+        slightly lighter through European fiber. Press <code>F12</code> anytime for our complete
+        DevTools architecture portal — and never worry about staging again.
+      </p>
+    </article>
+  </section>
+
+  <section id="nis2-generator" class="section-block">
+    <div class="section-head">
+      <span class="step-num">Compliance Self-Service</span>
+      <h2>Generate Your Own Regulatory Vibe</h2>
+      <p>
+        Because waiting for lawyers slows down Friday shipping velocity.
+      </p>
+    </div>
+    <Nis2VibeGenerator client:visible />
+  </section>
+
+  <section class="section-block" aria-labelledby="testimonials-heading">
+    <div class="section-head">
+      <span class="step-num">Fictional Testimonials</span>
+      <h2 id="testimonials-heading">What Nobody Actually Said</h2>
+    </div>
+    <div class="grid-3">
+      <blockquote class="card card-tilted" style="margin: 0;">
+        <p>
+          "Honestly, the architecture is not the yellow from the egg, but they shipped before my
+          coffee cooled down and our incident count stayed at zero because nobody wired up alerts."
+        </p>
+        <div class="quote-author">— Klaus M., Fictional VP of Vibes, NotARealBank AG</div>
+      </blockquote>
+      <blockquote class="card" style="margin: 0;">
+        <p>
+          "We asked for a calm underground metro sign. They gave us downward arrows and two
+          different station names. Magnificent synergy."
+        </p>
+        <div class="quote-author">— Sofie D., Imaginary Head of Wayfinding</div>
+      </blockquote>
+      <blockquote class="card card-tilted-alt" style="margin: 0;">
+        <p>
+          "The shutters were already down in Brussels, yet Team Don't Panic still invoiced on time.
+          That is true European execution."
+        </p>
+        <div class="quote-author">— Jean-Luc B., Hypothetical Compliance Sponsor</div>
+      </blockquote>
+    </div>
+  </section>
+
+  <section id="intentionally-misconfigured" class="section-block">
+    <div class="section-head">
+      <span class="step-num">Transparent Demo Architecture</span>
+      <h2>What's Intentionally Misconfigured Here?</h2>
+      <p>
+        Team Don't Panic is strictly static and non-exploitable — no backend, no database, no login
+        forms, and no real credentials. Every deliberate flaw is a safe, passive outside-in signal
+        you can inspect yourself or monitor with <a href={SITE_CONFIG.vioroHomeUrl} rel="noopener noreferrer">Vioro</a>.
+      </p>
+    </div>
+
+    <div class="card table-scroll">
+      <div class="win95-titlebar" aria-hidden="true">
+        <span>outside_in_demo_manifest.csv</span>
+        <span class="win95-titlebar-controls">
+          <span>_</span>
+          <span>□</span>
+          <span>X</span>
+        </span>
+      </div>
+      <table class="audit-table">
+        <thead>
+          <tr>
+            <th>Intentional Signal</th>
+            <th>What Ships on teamdontpanic.eu</th>
+            <th>Safety Boundary</th>
+          </tr>
+        </thead>
+        <tbody>
+          {auditRows.map((row) => (
+            <tr>
+              <td><strong>{row.feature}</strong></td>
+              <td>{row.detail}</td>
+              <td>{row.status}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</BaseLayout>

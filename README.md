@@ -20,3 +20,11 @@ This is **not** an exploitable pentest lab (such as OWASP Juice Shop):
 
 - Purely static site — no backend, no database, no user accounts, no real exploitable endpoints.
 - No real credentials, API keys, or personal data. Any tokens shown in source are clearly synthetic demo values.
+
+## Local Development
+
+```bash
+npm ci
+npm run dev
+npm run build
+```

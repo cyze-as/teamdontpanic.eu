@@ -6,3 +6,6 @@ Thumbs.db
 .env
 .env.*
 node_modules/
+dist/
+.astro/
+public/vendor/

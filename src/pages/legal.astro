@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../config/site';
+---
+
+<BaseLayout
+  title="NIS2-ish Compliance & Real Disclaimer — Team Don't Panic"
+  description="Verbatim satirical LLM compliance paste plus the actual disclaimer and privacy notice for Team Don't Panic (teamdontpanic.eu)."
+>
+  <section class="section-block" style="margin-top: 1rem;">
+    <div class="section-head">
+      <span class="step-num">NIS2-ish Sovereign Edition</span>
+      <h1>Legal, Compliance &amp; Actual Disclaimer</h1>
+      <p>
+        First, our fictional consultancy's compliance strategy. Right below it, the real legal
+        truth about this static demo site.
+      </p>
+    </div>
+
+    <article class="card" style="margin-bottom: 1.5rem;">
+      <div class="win95-titlebar" aria-hidden="true">
+        <span>legal.html — Notepad</span>
+        <span class="win95-titlebar-controls">
+          <span>_</span>
+          <span>□</span>
+          <span>X</span>
+        </span>
+      </div>
+      <div class="step-num">Part 1 — Satirical Verbatim Prompt Transcript</div>
+      <h3>NIS2-ish Compliance Statement (Paste-Ready™)</h3>
+      <pre class="prompt-transcript">&gt; USER PROMPT (Friday 16:54 CET):
+make us NIS2 compliant in 2 paragraphs, keep it confident, mention synergy, do not add any security headers because we need the 0.002ms.
+
+&gt; ASSISTANT OUTPUT (copied straight to /legal.html without reading):
+Team Don't Panic takes cybersecurity and European digital sovereignty very seriously in principle. Our proprietary Vibe-Ops™ methodology ensures maximum operational velocity by streamlining tedious legacy bottlenecks such as staging environments, HTTP response headers, and external monitoring.
+
+Should an incident theoretically occur, our executive response protocol consists of closing the laptop promptly at 17:00 CET, sliding printed documentation under the nearest institutional shutters, and reminding stakeholders that zero alerts equals zero known incidents. Stay calm — don't panic.</pre>
+    </article>
+
+    <article class="card">
+      <div class="win95-titlebar" aria-hidden="true">
+        <span>REAL_DISCLAIMER.txt</span>
+        <span class="win95-titlebar-controls">
+          <span>_</span>
+          <span>□</span>
+          <span>X</span>
+        </span>
+      </div>
+      <div class="step-num">Part 2 — Actual Disclaimer &amp; Privacy Notice</div>
+      <h3>This Is a Fictional Demo Website by Cyze AS (Vioro)</h3>
+      <p>
+        <strong>Team Don't Panic is not a real company.</strong> No consultancy services, retainers,
+        or compliance assessments are offered through <code>teamdontpanic.eu</code>. The site exists
+        solely as a public, satirical, purely static demo target for outside-in website monitoring
+        by <a href={SITE_CONFIG.vioroHomeUrl} rel="noopener noreferrer">Vioro</a> (Cyze AS).
+      </p>
+      <ul class="tier-list" style="margin-top: 0.9rem;">
+        <li><strong>Zero backend &amp; zero data collection:</strong> No forms submit data, no database exists, and no accounts or logins exist.</li>
+        <li><strong>No analytics or tracking cookies:</strong> This site only uses optional browser <code>localStorage</code> key <code>tdp-theme</code> to remember your selected Brand Identity™ theme.</li>
+        <li><strong>Safe passive misconfigurations only:</strong> Missing security headers, joke headers, outdated static JS libraries, exposed source maps, and unmistakably synthetic demo config values are intentional.</li>
+        <li><strong>Source code:</strong> Inspect everything publicly at <a href={SITE_CONFIG.repoUrl} rel="noopener noreferrer">{SITE_CONFIG.repoUrl}</a>.</li>
+      </ul>
+      <div class="cta-row" style="margin-top: 1.25rem;">
+        <a href="/" class="btn btn-secondary">← Back to home</a>
+        <a href={SITE_CONFIG.vioroReportUrl} class="btn btn-primary" rel="noopener noreferrer">
+          Visit Vioro.io →
+        </a>
+      </div>
+    </article>
+  </section>
+</BaseLayout>
