@@ -115,6 +115,26 @@ html[data-banner-dismissed='1'] .reveal-banner {
   letter-spacing: -0.04em;
 }
 
+.brand-logo-mark {
+  width: 2.15rem;
+  height: 2.15rem;
+  flex-shrink: 0;
+  border-radius: 6px;
+}
+
+.logo-preview-crest {
+  max-width: 280px;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.logo-preview-wide {
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+}
+
 .nav-links {
   display: flex;
   flex-wrap: wrap;
@@ -2086,6 +2106,12 @@ html[data-theme='fax'] .brand-badge {
   color: #141412;
 }
 
+html[data-theme='fax'] .brand-logo-mark,
+html[data-theme='fax'] .logo-preview-crest,
+html[data-theme='fax'] .logo-preview-wide {
+  filter: grayscale(1) contrast(1.4);
+}
+
 html[data-theme='fax'] .theme-switcher select,
 html[data-theme='fax'] .field-select {
   background: #f6f4ec;
@@ -2221,6 +2247,12 @@ html[data-theme='crt'] .brand-badge {
   background: #33ff66;
   color: #040a05;
   text-shadow: none;
+}
+
+html[data-theme='crt'] .brand-logo-mark,
+html[data-theme='crt'] .logo-preview-crest,
+html[data-theme='crt'] .logo-preview-wide {
+  filter: grayscale(1) sepia(1) hue-rotate(75deg) saturate(4.5) contrast(1.15);
 }
 
 html[data-theme='crt'] .theme-switcher select,

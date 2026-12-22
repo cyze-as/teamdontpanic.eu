@@ -48,6 +48,9 @@ jobs:
             dist/legal.html \
             dist/status.html \
             dist/404.html \
+            dist/favicon.svg \
+            dist/logo.svg \
+            dist/logo-crest.svg \
             dist/.htaccess \
             dist/backups/.htaccess \
             dist/.well-known/ai-plugin.json \
