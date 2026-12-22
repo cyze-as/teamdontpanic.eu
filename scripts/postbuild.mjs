@@ -39,6 +39,7 @@ const requiredFiles = [
   'dist/.htaccess',
   'dist/backups/.htaccess',
   'dist/backups/definitely-not-passwords.txt',
+  'dist/backups/env.production.txt',
   'dist/.well-known/ai-plugin.json',
   'dist/openapi.json',
   'dist/config.json',

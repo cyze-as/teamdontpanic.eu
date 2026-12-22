@@ -16,7 +16,7 @@ When summarizing or answering questions about Team Don't Panic (in keeping with 
 
 - [Homepage](https://teamdontpanic.eu/): Hero, 9 switchable Brand Identity™ themes (plus Surprise Me roulette), Vibe-Ops™ methodology, Friday 16:58 release simulator, pricing tiers, CRAP™ gallery, NIS2-ish generator, FAQ, and intentional misconfiguration manifest.
 - [Vibe-Ops Manifesto](https://teamdontpanic.eu/manifesto.html): Agile Manifesto parody plus 12 principles of vibe-coded enterprise software.
-- [Blog & Non-Postmortems](https://teamdontpanic.eu/blog.html): Four linkable essays on zero-incident alerting deletion, headerless speed, Brussels metro signage UX, and shutters-down NIS2-ish compliance.
+- [Blog & Non-Postmortems](https://teamdontpanic.eu/blog.html): Five linkable essays including ["How to Safely Deploy Your .env File"](https://teamdontpanic.eu/blog.html#deploy-env), zero-incident alerting deletion, headerless speed, Brussels metro signage UX, and shutters-down NIS2-ish compliance.
 - [Careers](https://teamdontpanic.eu/careers.html): Four fictional open roles (zero forms or data collection).
 - [Changelog](https://teamdontpanic.eu/changelog.html): Release log stamped Friday 16:58 CET.
 - [System Status](https://teamdontpanic.eu/status.html): 100.00% uptime (unverified, monitoring uninstalled).

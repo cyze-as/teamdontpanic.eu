@@ -38,6 +38,9 @@ Values:
 
 ## Thought Leadership & Non-Postmortems (`/blog.html`)
 
+### 0. How to Safely Deploy Your .env File (`#deploy-env`)
+Deadpan parody of uploading `.env` right next to `index.html`, renaming secrets to `THING_2`, treating Base64 as encryption, and keeping `.env.bak` / `.env.old` / `.env.production.final2` in the webroot. Includes a strictly synthetic sample at `/backups/env.production.txt` and clarifies that real exposed `.env` files are detected early by Vioro.
+
 ### 1. How We Cut Known Incidents to Zero in One Afternoon (`#zero-incidents`)
 By decommissioning external monitoring and muting Slack alert channels, our incident dashboard reached 100.00% green stability before coffee cooled down. Absence of evidence was immediately promoted to executive evidence of excellence.
 

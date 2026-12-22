@@ -2,7 +2,38 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE_CONFIG } from '../config/site';
 
-const essays = [
+interface Essay {
+  id: string;
+  tag: string;
+  title: string;
+  date: string;
+  quote: string;
+  paragraphs: string[];
+  link?: {
+    href: string;
+    label: string;
+  };
+}
+
+const essays: Essay[] = [
+  {
+    id: 'deploy-env',
+    tag: 'Secret Ops · Episode 5',
+    title: 'How to Safely Deploy Your .env File (Right Next to index.html)',
+    date: 'Friday 16:58 CET',
+    quote:
+      'Why waste an afternoon configuring a secrets manager when uploading .env straight into the webroot takes four milliseconds?',
+    paragraphs: [
+      'Most modern DevOps teams insist on elaborate vaults, key rotation schedules, and runtime environment injection. At Team Don\'t Panic, we prefer a calmer flat-file Single Source of Truth: drop your .env right next to index.html so every server, intern, and passing crawler shares the exact same reality.',
+      'Of course, you still want enterprise-grade hygiene. Simply rename PROD_DB_PASSWORD to THING_2, wrap any particularly sensitive token in Base64 (practically military-grade obscurity), and trust that no automated scanner on the public internet would ever politely request /.env.',
+      'For disaster recovery, keep .env.bak, .env.old, and .env.production.final2 inside the same directory. That way, when someone accidentally deletes a line on Friday at 16:59, rollback takes seconds without remembering a single Git command.',
+      'Deadpan reality check: accidentally exposed .env files are genuinely one of the fastest ways to ruin a weekend. This site is strictly static satire with zero real secrets — inspect our 100% synthetic sample below, and use Vioro to catch real leaks before bots do.',
+    ],
+    link: {
+      href: '/backups/env.production.txt',
+      label: 'Inspect our 100% synthetic sample at /backups/env.production.txt →',
+    },
+  },
   {
     id: 'zero-incidents',
     tag: 'Incident Avoidance · Episode 4',
@@ -95,6 +126,13 @@ const essays = [
           {essay.paragraphs.map((para) => (
             <p>{para}</p>
           ))}
+          {essay.link ? (
+            <p style="margin-top: 0.9rem;">
+              <a href={essay.link.href}>
+                <strong>{essay.link.label}</strong>
+              </a>
+            </p>
+          ) : null}
         </article>
       ))}
     </div>
