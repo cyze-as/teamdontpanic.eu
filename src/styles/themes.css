@@ -125,10 +125,17 @@ html[data-banner-dismissed='1'] .reveal-banner {
 
 .theme-switcher {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.45rem;
   font-size: 0.82rem;
   font-weight: 600;
+}
+
+.theme-surprise-btn {
+  padding: 0.32rem 0.65rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
 }
 
 .theme-switcher select {

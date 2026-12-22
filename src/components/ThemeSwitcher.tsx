@@ -21,10 +21,7 @@ export default function ThemeSwitcher() {
     }
   }, []);
 
-  function handleChange(event: ChangeEvent<HTMLSelectElement>) {
-    const nextValue = event.target.value;
-    if (!isThemeId(nextValue)) return;
-
+  function applyTheme(nextValue: ThemeId, isSurprise = false) {
     setTheme(nextValue);
     document.documentElement.dataset.theme = nextValue;
 
@@ -39,8 +36,22 @@ export default function ThemeSwitcher() {
 
     const meta = SITE_CONFIG.themes.find((item) => item.id === nextValue);
     if (meta) {
-      console.info(`[Brand Identity™] ${meta.consoleInvoiceNote}`);
+      const prefix = isSurprise ? '[Brand Identity™ Roulette]' : '[Brand Identity™]';
+      console.info(`${prefix} ${meta.consoleInvoiceNote}`);
     }
+  }
+
+  function handleChange(event: ChangeEvent<HTMLSelectElement>) {
+    const nextValue = event.target.value;
+    if (!isThemeId(nextValue)) return;
+    applyTheme(nextValue);
+  }
+
+  function handleSurprise() {
+    const candidates = ALLOWED_THEMES.filter((id) => id !== theme);
+    if (candidates.length === 0) return;
+    const picked = candidates[Math.floor(Math.random() * candidates.length)];
+    applyTheme(picked, true);
   }
 
   return (
@@ -58,6 +69,15 @@ export default function ThemeSwitcher() {
           </option>
         ))}
       </select>
+      <button
+        type="button"
+        className="btn btn-secondary btn-compact theme-surprise-btn"
+        onClick={handleSurprise}
+        title="Pick a random Brand Identity™ theme"
+        aria-label="Surprise me with a random theme"
+      >
+        🎲 Surprise Me
+      </button>
     </div>
   );
 }
