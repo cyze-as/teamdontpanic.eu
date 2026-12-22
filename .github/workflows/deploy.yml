@@ -55,20 +55,20 @@ jobs:
           test ! -f dist/.well-known/security.txt || { echo "security.txt should remain intentionally absent"; exit 1; }
           echo "All static build artifact checks passed."
 
-      - name: Deploy dist/ via rsync over SSH/SFTP
+      - name: Deploy dist/ via FTPS (lftp)
         if: github.event_name != 'pull_request'
         env:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
           DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
-          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_PASSWORD: ${{ secrets.DEPLOY_PASSWORD }}
           DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
           DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
-          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          DEPLOY_TLS_VERIFY: ${{ secrets.DEPLOY_TLS_VERIFY }}
         run: |
           set -euo pipefail
 
-          if [[ -z "${DEPLOY_HOST}" || -z "${DEPLOY_USER}" || -z "${DEPLOY_SSH_KEY}" ]]; then
-            msg="Deployment skipped: configure repository secrets DEPLOY_HOST, DEPLOY_USER, and DEPLOY_SSH_KEY (optional: DEPLOY_PORT, DEPLOY_PATH, DEPLOY_KNOWN_HOSTS)."
+          if [[ -z "${DEPLOY_HOST}" || -z "${DEPLOY_USER}" || -z "${DEPLOY_PASSWORD}" ]]; then
+            msg="Deployment skipped: configure repository secrets DEPLOY_HOST, DEPLOY_USER, and DEPLOY_PASSWORD (optional: DEPLOY_PORT, DEPLOY_PATH, DEPLOY_TLS_VERIFY)."
             if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
               echo "::error::${msg}"
               exit 1
@@ -77,32 +77,27 @@ jobs:
             exit 0
           fi
 
-          PORT="${DEPLOY_PORT:-22}"
+          sudo apt-get update && sudo apt-get install -y lftp
+
+          PORT="${DEPLOY_PORT:-21}"
+          TLS_VERIFY="${DEPLOY_TLS_VERIFY:-false}"
           TARGET_PATH="${DEPLOY_PATH:-/httpdocs}"
-          TARGET_PATH="${TARGET_PATH%/}"
-
-          mkdir -p "${HOME}/.ssh"
-          chmod 700 "${HOME}/.ssh"
-
-          KEY_FILE="${HOME}/.ssh/deploy_key"
-          KNOWN_HOSTS_FILE="${HOME}/.ssh/known_hosts"
-          cleanup() {
-            rm -f "${KEY_FILE}"
-          }
-          trap cleanup EXIT
-
-          printf '%s\n' "${DEPLOY_SSH_KEY}" > "${KEY_FILE}"
-          chmod 600 "${KEY_FILE}"
-
-          if [[ -n "${DEPLOY_KNOWN_HOSTS}" ]]; then
-            printf '%s\n' "${DEPLOY_KNOWN_HOSTS}" > "${KNOWN_HOSTS_FILE}"
-          else
-            ssh-keyscan -p "${PORT}" -H "${DEPLOY_HOST}" > "${KNOWN_HOSTS_FILE}"
+          if [[ "${TARGET_PATH}" != "/" ]]; then
+            TARGET_PATH="${TARGET_PATH%/}"
           fi
-          chmod 644 "${KNOWN_HOSTS_FILE}"
 
-          rsync -rltDvz --no-perms --omit-dir-times --delete \
-            --filter='P .well-known/acme-challenge/' \
-            --filter='P .well-known/acme-challenge/**' \
-            -e "ssh -i ${KEY_FILE} -p ${PORT} -o StrictHostKeyChecking=yes -o UserKnownHostsFile=${KNOWN_HOSTS_FILE}" \
-            dist/ "${DEPLOY_USER}@${DEPLOY_HOST}:${TARGET_PATH}/"
+          export LFTP_PASSWORD="${DEPLOY_PASSWORD}"
+          lftp <<LFTP_EOF
+          set cmd:fail-exit true
+          set net:max-retries 2
+          set net:timeout 20
+          set ftp:passive-mode true
+          set ftp:ssl-allow true
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate ${TLS_VERIFY}
+          set ftp:list-options -a
+          open --env-password --user "${DEPLOY_USER}" -p "${PORT}" "ftp://${DEPLOY_HOST}"
+          mirror --reverse --delete --verbose --parallel=2 --exclude-glob .well-known/acme-challenge/ --exclude-glob .well-known/acme-challenge/** dist "${TARGET_PATH}"
+          bye
+          LFTP_EOF
