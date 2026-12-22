@@ -54,6 +54,9 @@ const {
               theme = saved;
             }
           }
+          if (window.sessionStorage.getItem('tdp-banner-dismissed') === '1') {
+            document.documentElement.dataset.bannerDismissed = '1';
+          }
         } catch (err) {
           // Storage disabled — stick with default theme.
         }
@@ -75,14 +78,39 @@ const {
     <div class="reveal-banner" role="region" aria-label="Demo site disclaimer">
       <div class="reveal-banner-inner">
         <p class="reveal-copy">
-          <strong>Not a real company</strong> — Team Don't Panic is a satirical demo target by Vioro.
-          Vibe-code all you want — just know what actually hits your visitors' browsers.
+          <strong>Not a real company</strong> — Team Don't Panic is a satirical demo target by Vioro.<span class="reveal-copy-extra"> Vibe-code all you want — just know what actually hits your visitors' browsers.</span>
         </p>
-        <a class="btn btn-primary btn-compact" href={SITE_CONFIG.vioroReportUrl} rel="noopener noreferrer">
-          See this site on Vioro →
-        </a>
+        <div class="reveal-actions">
+          <a class="btn btn-primary btn-compact" href={SITE_CONFIG.vioroReportUrl} rel="noopener noreferrer">
+            See this site on Vioro →
+          </a>
+          <button
+            type="button"
+            class="reveal-dismiss"
+            id="tdp-dismiss-banner"
+            aria-label="Dismiss demo notice"
+            title="Dismiss banner"
+          >
+            ✕
+          </button>
+        </div>
       </div>
     </div>
+
+    <script is:inline>
+      (function () {
+        var btn = document.getElementById('tdp-dismiss-banner');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          document.documentElement.dataset.bannerDismissed = '1';
+          try {
+            window.sessionStorage.setItem('tdp-banner-dismissed', '1');
+          } catch (err) {
+            // Storage disabled — dismiss for this page view only.
+          }
+        });
+      })();
+    </script>
 
     <header class="site-header">
       <div class="site-header-inner">

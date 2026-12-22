@@ -50,9 +50,34 @@ select {
   gap: 0.75rem;
 }
 
+html[data-banner-dismissed='1'] .reveal-banner {
+  display: none;
+}
+
 .reveal-copy {
   margin: 0;
-  flex: 1 1 320px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.reveal-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.reveal-dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  min-height: 2rem;
+  padding: 0.25rem 0.5rem;
+  line-height: 1;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .site-header {
@@ -560,6 +585,18 @@ html[data-theme='synergy'] .btn-secondary {
   border-radius: 0.6rem;
 }
 
+html[data-theme='synergy'] .reveal-dismiss {
+  background: rgba(30, 41, 59, 0.85);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 0.5rem;
+}
+
+html[data-theme='synergy'] .reveal-dismiss:hover {
+  color: #f8fafc;
+  border-color: rgba(56, 189, 248, 0.55);
+}
+
 html[data-theme='synergy'] .btn-danger {
   background: linear-gradient(135deg, #dc2626, #ea580c);
   color: #ffffff;
@@ -797,6 +834,19 @@ html[data-theme='win95'] .btn:active {
   border-color: #404040 #ffffff #ffffff #404040;
 }
 
+html[data-theme='win95'] .reveal-dismiss {
+  background: #c0c0c0;
+  color: #000000;
+  border: 2px solid;
+  border-color: #ffffff #404040 #404040 #ffffff;
+  box-shadow: 1px 1px 0 #000000;
+  border-radius: 0;
+}
+
+html[data-theme='win95'] .reveal-dismiss:active {
+  border-color: #404040 #ffffff #ffffff #404040;
+}
+
 html[data-theme='win95'] .btn-primary,
 html[data-theme='win95'] .btn-danger {
   background: #000080;
@@ -921,6 +971,14 @@ html[data-theme='raw'] .btn {
   font-weight: 400;
 }
 
+html[data-theme='raw'] .reveal-dismiss {
+  border: 1px solid #000000;
+  background: #efefef;
+  color: #000000;
+  border-radius: 0;
+  font-weight: 400;
+}
+
 html[data-theme='raw'] .theme-switcher select,
 html[data-theme='raw'] .field-select {
   border: 1px solid #000000;
@@ -970,7 +1028,31 @@ html[data-theme='raw'] .site-footer {
     grid-template-columns: 1fr;
   }
 
-  .reveal-banner-inner,
+  .reveal-banner {
+    padding: 0.45rem 0.75rem;
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
+
+  .reveal-banner-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.45rem;
+  }
+
+  .reveal-copy {
+    flex: 0 1 auto;
+  }
+
+  .reveal-copy-extra {
+    display: none;
+  }
+
+  .reveal-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
   .site-header-inner {
     flex-direction: column;
     align-items: flex-start;
