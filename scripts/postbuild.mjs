@@ -4,12 +4,13 @@ import { fileURLToPath } from 'node:url';
 
 const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
-const htaccessCopies = [
+const explicitCopies = [
   { src: 'public/.htaccess', dest: 'dist/.htaccess' },
   { src: 'public/backups/.htaccess', dest: 'dist/backups/.htaccess' },
+  { src: 'public/.well-known/ai-plugin.json', dest: 'dist/.well-known/ai-plugin.json' },
 ];
 
-for (const copy of htaccessCopies) {
+for (const copy of explicitCopies) {
   const srcPath = resolve(rootDir, copy.src);
   const destPath = resolve(rootDir, copy.dest);
   if (!existsSync(srcPath)) {
@@ -22,13 +23,20 @@ for (const copy of htaccessCopies) {
 
 const requiredFiles = [
   'dist/index.html',
+  'dist/manifesto.html',
+  'dist/blog.html',
+  'dist/careers.html',
+  'dist/changelog.html',
   'dist/legal.html',
   'dist/status.html',
   'dist/404.html',
   'dist/robots.txt',
+  'dist/llms.txt',
+  'dist/llms-full.txt',
   'dist/.htaccess',
   'dist/backups/.htaccess',
   'dist/backups/definitely-not-passwords.txt',
+  'dist/.well-known/ai-plugin.json',
   'dist/openapi.json',
   'dist/config.json',
   'dist/humans.txt',
@@ -52,6 +60,10 @@ for (const relPath of requiredFiles) {
   if (!existsSync(fullPath)) {
     throw new Error(`Postbuild check failed — missing required artifact: ${relPath}`);
   }
+}
+
+if (existsSync(resolve(rootDir, 'dist/.well-known/security.txt'))) {
+  throw new Error('Postbuild check failed — dist/.well-known/security.txt must remain intentionally absent.');
 }
 
 console.log('Postbuild artifact verification passed.');

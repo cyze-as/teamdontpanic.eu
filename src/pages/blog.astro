@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../config/site';
+
+const essays = [
+  {
+    id: 'zero-incidents',
+    tag: 'Incident Avoidance · Episode 4',
+    title: 'How We Cut Known Incidents to Zero in One Afternoon (By Deleting Alerting)',
+    date: 'Friday 16:58 CET',
+    quote: 'A pager that cannot ring is mathematically indistinguishable from operational perfection.',
+    paragraphs: [
+      'Traditional consultancies spend quarters tuning alert thresholds, writing runbooks, and arguing about SLO burn rates. After reviewing our quarterly slides, we discovered a vastly leaner intervention: uninstalling external monitoring entirely.',
+      'Within forty-five minutes our known-incident count collapsed from "alarming" to a crisp, board-friendly zero. Slack channels grew calm. Engineers slept soundly. The uptime page turned an inspiring shade of permanently assumed green.',
+      'Of course, visitors still occasionally discover missing HTTP security headers or exposed source maps in DevTools. We classify those discoveries as "unscheduled community engagement" rather than incidents — a framing that keeps KPIs wonderfully stable.',
+    ],
+  },
+  {
+    id: 'headerless',
+    tag: 'Performance Theatre · Episode 3',
+    title: 'Why We Deleted Every HTTP Security Header to Save 0.002 ms',
+    date: 'Friday 16:59 CET',
+    quote: 'Bytes spent explaining security policy to a browser are bytes not delivering enterprise vibes.',
+    paragraphs: [
+      'Modern web servers routinely pad every response with verbose instructions like Content-Security-Policy, Strict-Transport-Security, X-Content-Type-Options, and Referrer-Policy. On a typical homepage, that is nearly 280 bytes of pure unbilled ceremony.',
+      'By trimming those headers in our static Apache configuration, our packets traverse European fiber marginally lighter. To preserve executive warmth, we replaced them with far clearer headers: X-Security-Strategy: Just-Do-It and X-Powered-By: Vibes/0.9-beta.',
+      'If anyone asks where our architecture documentation went, simply invite them to press F12. Every browser already ships a perfectly free DevTools viewer, and we even left the .js.map source maps online for open-source transparency.',
+    ],
+  },
+  {
+    id: 'transit-ux',
+    tag: 'Public Transit Practice · Episode 1',
+    title: 'Field Study: What Brussels Metro Signage Taught Us About Enterprise UX',
+    date: 'Monday 08:42 CET (Overcast)',
+    quote: 'Showing downward arrows instead of arrival minutes eliminates the burden of keeping promises.',
+    paragraphs: [
+      'Standing at two meters plus beneath a brutalist concrete ceiling lined with exposed cable trays, one gains profound clarity about software design. Above the platform hung an illuminated sign announcing both 1 WESTSTATION and Gare de l\'Ouest — two languages, subtle directional confidence, and zero unnecessary hand-holding.',
+      'Even better were the LED indicators displaying ↓↓ instead of brittle arrival minutes. Think of how many SLA penalties enterprise SaaS teams could avoid if dashboards simply replaced countdown timers with calm, ambiguous arrows pointing vaguely toward the future.',
+      'Add a microscopic tilted network map angled at forty-five degrees and you have achieved the yellow from the egg of European stakeholder alignment. If commuters can navigate that before coffee, your users can survive one slightly rotated LGTM stamp.',
+    ],
+  },
+  {
+    id: 'nis2-ish',
+    tag: 'EU Regulatory Advisory · Episode 2',
+    title: 'Achieving NIS2-ish Alignment Before Lunch With a Two-Sentence Prompt',
+    date: 'Friday 16:54 CET (Brussels)',
+    quote: 'The shutters were pulled down, so we slid the paperwork neatly underneath and invoiced a retainer.',
+    paragraphs: [
+      'European regulatory readiness often suffers from excessive reading. Our Sovereign Edition practice compresses months of legal workshops into a calm, decisive two-sentence prompt requesting confident tone, ample synergy, and zero performance-killing security headers.',
+      'Once generated, we copy the paragraphs verbatim into /legal.html — no edits, no second glances, pure velocity. Should an audit binder require physical delivery in Brussels after 17:00, our field liaison simply kneels outside the closed granite entrance and slides the folder under the shutters.',
+      'Between us: this entire consultancy is fictional satire operated by Vioro. For real outside-in compliance checks and monitoring that does not rely on closed doors, scan your actual domains at vioro.io.',
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Thought Leadership & Non-Postmortems — Team Don't Panic"
+  description="Satirical engineering essays on zero-incident alerting deletion, headerless speed, Brussels metro UX, and shutters-down NIS2-ish compliance."
+>
+  <section class="section-block" style="margin-top: 1rem;">
+    <div class="section-head">
+      <span class="step-num">Thought Leadership &amp; Non-Postmortems</span>
+      <h1>The Vibe-Ops™ Journal</h1>
+      <p>
+        Linkable field studies, architectural rationalizations, and deep-cut episode notes —
+        written strictly without staging.
+      </p>
+    </div>
+
+    <nav class="toc-pills" aria-label="Jump to essay">
+      {essays.map((essay) => (
+        <a class="pill" href={`#${essay.id}`}>
+          #{essay.id}
+        </a>
+      ))}
+    </nav>
+
+    <div class="prose-stack">
+      {essays.map((essay) => (
+        <article id={essay.id} class="card prose-article" style="scroll-margin-top: 5.5rem;">
+          <div class="win95-titlebar" aria-hidden="true">
+            <span>{essay.id}.doc</span>
+            <span class="win95-titlebar-controls">
+              <span>_</span>
+              <span>□</span>
+              <span>X</span>
+            </span>
+          </div>
+          <div class="step-num">
+            {essay.tag} · {essay.date}
+          </div>
+          <h2>{essay.title}</h2>
+          <blockquote class="prose-quote">"{essay.quote}"</blockquote>
+          {essay.paragraphs.map((para) => (
+            <p>{para}</p>
+          ))}
+        </article>
+      ))}
+    </div>
+
+    <div class="cta-row" style="margin-top: 1.75rem;">
+      <a href={SITE_CONFIG.vioroReportUrl} class="btn btn-primary" rel="noopener noreferrer">
+        Inspect Real Findings on Vioro →
+      </a>
+      <a href="/manifesto.html" class="btn btn-secondary">Read the Manifesto</a>
+      <a href="/careers.html" class="btn btn-secondary">Join the Chaos</a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://teamdontpanic.eu/</loc></url>
-  <url><loc>https://teamdontpanic.eu/legal.html</loc></url>
+  <url><loc>https://teamdontpanic.eu/manifesto.html</loc></url>
+  <url><loc>https://teamdontpanic.eu/blog.html</loc></url>
+  <url><loc>https://teamdontpanic.eu/careers.html</loc></url>
+  <url><loc>https://teamdontpanic.eu/changelog.html</loc></url>
   <url><loc>https://teamdontpanic.eu/status.html</loc></url>
+  <url><loc>https://teamdontpanic.eu/legal.html</loc></url>
+  <url><loc>https://teamdontpanic.eu/llms.txt</loc></url>
+  <url><loc>https://teamdontpanic.eu/llms-full.txt</loc></url>
+  <url><loc>https://teamdontpanic.eu/.well-known/ai-plugin.json</loc></url>
   <url><loc>https://teamdontpanic.eu/backups/</loc></url>
   <url><loc>https://teamdontpanic.eu/openapi.json</loc></url>
   <url><loc>https://teamdontpanic.eu/config.json</loc></url>

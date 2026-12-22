@@ -654,6 +654,110 @@ html[data-theme='raw'] .vibe-cookie-banner {
   white-space: pre-wrap;
 }
 
+.faq-list,
+.prose-stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.faq-item {
+  padding: 0;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 0.95rem 1.15rem;
+  list-style: revert;
+}
+
+.card .faq-item summary {
+  padding: 0.5rem 0;
+}
+
+.faq-answer {
+  padding: 0 1.15rem 1rem;
+  line-height: 1.55;
+}
+
+.card .faq-answer {
+  padding: 0.45rem 0 0;
+}
+
+.faq-answer p {
+  margin: 0;
+}
+
+.manifesto-pillars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.manifesto-pillar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.manifesto-left {
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.manifesto-over {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.78;
+}
+
+.manifesto-right {
+  font-size: 1.02rem;
+  opacity: 0.86;
+}
+
+.toc-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.toc-pills a {
+  text-decoration: none;
+}
+
+.prose-article h2 {
+  margin: 0.35rem 0 0.75rem;
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  line-height: 1.2;
+}
+
+.prose-article p {
+  max-width: 72ch;
+  margin: 0 0 0.85rem;
+  line-height: 1.65;
+}
+
+.prose-article p:last-child {
+  margin-bottom: 0;
+}
+
+.prose-quote {
+  margin: 0.65rem 0 1rem;
+  padding: 0.6rem 0.95rem;
+  border-left: 3px solid currentColor;
+  font-style: italic;
+  opacity: 0.9;
+}
+
+@media (max-width: 680px) {
+  .manifesto-pillars {
+    grid-template-columns: 1fr;
+  }
+}
+
 .table-scroll {
   overflow-x: auto;
 }

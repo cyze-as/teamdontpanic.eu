@@ -41,11 +41,18 @@ jobs:
           set -euo pipefail
           for f in \
             dist/index.html \
+            dist/manifesto.html \
+            dist/blog.html \
+            dist/careers.html \
+            dist/changelog.html \
             dist/legal.html \
             dist/status.html \
             dist/404.html \
             dist/.htaccess \
             dist/backups/.htaccess \
+            dist/.well-known/ai-plugin.json \
+            dist/llms.txt \
+            dist/llms-full.txt \
             dist/openapi.json \
             dist/config.json \
             dist/sitemap.xml \

@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../config/site';
+
+const roles = [
+  {
+    title: 'Senior Prompt Engineer',
+    meta: 'Remote / Slack Voice Note · 10+ Years Experience in 2026 Models Required',
+    summary:
+      'Translate two-sentence Friday afternoon messages into confident static artifacts before the espresso cools.',
+    howToApply:
+      'Write a prompt asking yourself why you should be hired, paste it verbatim onto thermal fax paper, and transmit to +49 30 000000 (fictional number).',
+  },
+  {
+    title: 'Principal Friday Release Manager',
+    meta: 'Hours: Fridays 16:55–17:00 CET Only · Laptop Must Close at 17:00',
+    summary:
+      'Own our signature weekly release window. Allergy to staging environments and automated test suites strongly preferred.',
+    howToApply:
+      'Reply "LGTM" to any open pull request unread, then gently shut your laptop. No backend form exists here.',
+  },
+  {
+    title: 'Chief Compliance Shutter Liaison',
+    meta: 'Brussels · On-Site Outside Closed Institutional Doors',
+    summary:
+      'Deliver thick NIS2-ish folders printed in triplicate and stamped ENTERPRISE READY with calm German-English authority.',
+    howToApply:
+      'Arrive at 17:01 sharp with comfortable knees for sliding binders underneath heavy gray metal shutters.',
+  },
+  {
+    title: 'Legacy jQuery 3.4.1 Archaeologist',
+    meta: 'Read-Only Role · Strictly Do Not Upgrade',
+    summary:
+      'Stand watch over /vendor/jquery-3.4.1.min.js, Lodash 4.17.15, and Moment 2.29.1. Emotional stewardship only; patches prohibited.',
+    howToApply:
+      'Open DevTools (F12), admire the exposed .js.map files quietly, and acknowledge that zero changes equals zero regressions.',
+  },
+];
+
+const benefits = [
+  { title: 'Zero Staging to Maintain', body: 'One fewer environment means 50% fewer YAML files to ignore.' },
+  { title: '9 Brand Identities™', body: 'Switch seamlessly from Enterprise AI Synergy™ to DIN A4 Behörden-Fax whenever stakeholders disagree.' },
+  { title: 'Unlimited LGTMs', body: 'Approved instantly with "Great catch, fixed!" energy on every merge.' },
+  { title: 'CRAP™ Fruit Basket', body: 'Monthly computer-rendered artificial pictures of seasonal European office fruit.' },
+];
+---
+
+<BaseLayout
+  title="Careers — Join the Chaos | Team Don't Panic"
+  description="Fictional open roles at Europe's #1 Vibe-Coded Software Consultancy. Zero forms, zero data collection."
+>
+  <section class="section-block" style="margin-top: 1rem;">
+    <div class="section-head">
+      <span class="step-num">Talent Acquisition · Zero Forms</span>
+      <h1>Join the Chaos (Open Roles)</h1>
+      <p>
+        We are a fictional satirical consultancy, so nobody is actually hiring here — and we
+        definitely refuse to build a backend application form.
+      </p>
+    </div>
+
+    <div class="faq-list">
+      {roles.map((role) => (
+        <article class="card">
+          <div class="win95-titlebar" aria-hidden="true">
+            <span>{role.title.toLowerCase().replace(/[^a-z0-9]+/g, '_')}.job</span>
+            <span class="win95-titlebar-controls">
+              <span>_</span>
+              <span>□</span>
+              <span>X</span>
+            </span>
+          </div>
+          <div class="step-num">{role.meta}</div>
+          <h3>{role.title}</h3>
+          <p style="margin-bottom: 0.75rem;">{role.summary}</p>
+          <details class="faq-item">
+            <summary>Apply / Role Instructions</summary>
+            <div class="faq-answer">
+              <p>{role.howToApply}</p>
+              <p style="margin-top: 0.5rem;">
+                <em>Actual disclaimer:</em> Team Don't Panic is satire by Cyze AS — check out{' '}
+                <a href={SITE_CONFIG.vioroHomeUrl} rel="noopener noreferrer">Vioro</a> for the real
+                product.
+              </p>
+            </div>
+          </details>
+        </article>
+      ))}
+    </div>
+
+    <div class="section-head" style="margin-top: 2.5rem;">
+      <span class="step-num">Total Rewards</span>
+      <h2>Benefits Package</h2>
+    </div>
+    <div class="grid-4">
+      {benefits.map((benefit) => (
+        <article class="card">
+          <div class="win95-titlebar" aria-hidden="true">
+            <span>perk.ini</span>
+            <span class="win95-titlebar-controls">
+              <span>_</span>
+              <span>□</span>
+              <span>X</span>
+            </span>
+          </div>
+          <h3>{benefit.title}</h3>
+          <p>{benefit.body}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

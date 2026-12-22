@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../config/site';
+
+const releases = [
+  {
+    version: 'v0.9.6',
+    time: 'Friday 16:59 CET',
+    title: 'AI Rabbit Hole & Executive Prose Expansion',
+    notes: [
+      'Added /llms.txt, /llms-full.txt, and nostalgic /.well-known/ai-plugin.json (still zero security.txt!).',
+      'Shipped /manifesto.html, /blog.html, /careers.html, and this changelog straight to prod.',
+      'Added native <details> Executive FAQ so zero extra JavaScript was hurt.',
+    ],
+  },
+  {
+    version: 'v0.9.5',
+    time: 'Friday 16:58 CET',
+    title: 'Brand Identity™ Roulette & 9 Retro Themes',
+    notes: [
+      'Added 🎲 Surprise Me button guaranteeing a fresh aesthetic every click.',
+      'Expanded to 9 live themes including Windows XP Luna, GeoCities 1998, DIN A4 Fax, and AS/400 CRT.',
+      'Generated Bayer 4x4 dithered PNG variants (64-color, 1-bit Fax, and 4-shade phosphor green).',
+    ],
+  },
+  {
+    version: 'v0.9.4',
+    time: 'Friday 16:58 CET',
+    title: 'Open /backups/ & Unverified Status Page',
+    notes: [
+      'Enabled Apache Options +Indexes strictly inside /backups/ with harmless satirical text files.',
+      'Emitted constant non-tracking cookie tdp_vibe_session without Secure/HttpOnly/SameSite.',
+      'Launched /status.html showing 100.00% uptime by assuming unmonitored servers are happy.',
+    ],
+  },
+  {
+    version: 'v0.9.3',
+    time: 'Friday 16:59 CET',
+    title: 'Mobile Banner Diet & Flat Win95 Purism',
+    notes: [
+      'Fixed 320px flex-basis gap on mobile disclaimer banner and added ✕ dismiss button.',
+      'Evicted Win2000-style gradients from Windows 95 theme; restored crisp flat #000080 navy.',
+    ],
+  },
+  {
+    version: 'v0.9.2',
+    time: 'Friday 16:58 CET',
+    title: 'Headerless Speed Optimization',
+    notes: [
+      'Removed Content-Security-Policy, HSTS, X-Content-Type-Options, and Referrer-Policy (+0.002 ms).',
+      'AI reviewer responded "Great catch, fixed!" — merged without scrolling past line 3.',
+    ],
+  },
+  {
+    version: 'v0.1.0',
+    time: 'Friday 16:57 CET',
+    title: 'Initial Two-Sentence Slack Prompt',
+    notes: [
+      'Vendored jQuery 3.4.1, Lodash 4.17.15, and Moment 2.29.1 for emotional continuity.',
+      'Exposed Vite .js.map source maps as open-source transparency. Closed laptop at 17:00 sharp.',
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Changelog — Shipped Without Staging | Team Don't Panic"
+  description="Chronological satirical release log for teamdontpanic.eu — every release stamped Friday 16:58 CET."
+>
+  <section class="section-block" style="margin-top: 1rem;">
+    <div class="section-head">
+      <span class="step-num">Release History · Zero Staging</span>
+      <h1>Changelog</h1>
+      <p>
+        Every commit pushed confidently straight to production right before the weekend.
+      </p>
+    </div>
+
+    <div class="faq-list">
+      {releases.map((release) => (
+        <article class="card">
+          <div class="win95-titlebar" aria-hidden="true">
+            <span>CHANGELOG_{release.version}.txt</span>
+            <span class="win95-titlebar-controls">
+              <span>_</span>
+              <span>□</span>
+              <span>X</span>
+            </span>
+          </div>
+          <div class="status-row">
+            <h2 style="margin: 0; font-size: 1.25rem;">
+              {release.version} — {release.title}
+            </h2>
+            <span class="pill">{release.time}</span>
+          </div>
+          <ul class="tier-list" style="margin-top: 0.85rem;">
+            {release.notes.map((note) => (
+              <li>{note}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+
+    <div class="cta-row" style="margin-top: 1.75rem;">
+      <a href={SITE_CONFIG.repoUrl} class="btn btn-secondary" rel="noopener noreferrer">
+        Inspect Real Git History →
+      </a>
+      <a href={SITE_CONFIG.vioroReportUrl} class="btn btn-primary" rel="noopener noreferrer">
+        Scan With Vioro →
+      </a>
+    </div>
+  </section>
+</BaseLayout>

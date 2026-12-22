@@ -25,4 +25,8 @@ ErrorDocument 404 /404.html
   RewriteEngine On
   RewriteRule ^legal/?$ /legal.html [R=301,L]
   RewriteRule ^status/?$ /status.html [R=301,L]
+  RewriteRule ^manifesto/?$ /manifesto.html [R=301,L]
+  RewriteRule ^blog/?$ /blog.html [R=301,L]
+  RewriteRule ^careers/?$ /careers.html [R=301,L]
+  RewriteRule ^changelog/?$ /changelog.html [R=301,L]
 </IfModule>

@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../config/site';
+
+const pillars = [
+  { left: 'Prompts', right: 'specifications' },
+  { left: 'Friday 16:58 releases', right: 'staging environments' },
+  { left: '"Great catch, fixed!"', right: 'code review' },
+  { left: 'Strategic Blindness', right: 'external monitoring' },
+];
+
+const principles = [
+  'Our highest priority is satisfying the board deck with confident adjectives before lunch.',
+  'Welcome changing requirements on Friday at 16:57, especially when delivered as a 90-second Slack voice note.',
+  'Never touch a running jQuery 3.4.1. Software ages like fine Riesling when nobody runs npm audit.',
+  'Minification is practically AES-256 for any synthetic demo key committed straight into a public bundle.',
+  'Every deleted HTTP security header saves approximately 0.002 ms of pure European fiber energy.',
+  'Zero monitoring guarantees zero known incidents across every quarterly executive slide.',
+  'Source maps belong in public /_astro/ folders as a bold gesture of radical open-source transparency.',
+  'If the Brussels shutters are already pulled down at 17:01, slide the compliance binder neatly underneath.',
+  'Nine Brand Identity™ themes (including DIN A4 Fax and AS/400 CRT) substitute cleanly for product-market fit.',
+  'Computer Rendered Artificial Pictures (CRAP™) replace photography budgets with maximum hallway-stock confidence.',
+  'An open /backups/ directory lets curious visitors read harmless text files without opening a Jira ticket.',
+  'When in doubt, close the laptop promptly at 17:00 CET. Honestly, it is not the yellow from the egg — don\'t panic.',
+];
+---
+
+<BaseLayout
+  title="The Vibe-Ops Manifesto (2026) — Team Don't Panic"
+  description="Four core values and twelve deadpan European consultancy principles of Vibe-Ops™."
+>
+  <section class="section-block" style="margin-top: 1rem;">
+    <div class="section-head">
+      <span class="step-num">Signed Outside Closed Shutters · 2026</span>
+      <h1>The Vibe-Ops Manifesto</h1>
+      <p>
+        We are uncovering faster ways of shipping questionable static HTML by prompting it and
+        helping stakeholders believe it works. Through this work we have come to value:
+      </p>
+    </div>
+
+    <div class="manifesto-pillars">
+      {pillars.map((pillar) => (
+        <div class="card manifesto-pillar">
+          <div class="win95-titlebar" aria-hidden="true">
+            <span>value_{pillar.left.toLowerCase().replace(/[^a-z0-9]+/g, '_')}.txt</span>
+            <span class="win95-titlebar-controls">
+              <span>_</span>
+              <span>□</span>
+              <span>X</span>
+            </span>
+          </div>
+          <strong class="manifesto-left">{pillar.left}</strong>
+          <span class="manifesto-over">over</span>
+          <span class="manifesto-right">{pillar.right}</span>
+        </div>
+      ))}
+    </div>
+
+    <p class="card" style="margin-top: 1.25rem; font-style: italic;">
+      That is, while there is value in the items on the right, they have a cloud bill and slow down
+      lunch.
+    </p>
+
+    <article class="card" style="margin-top: 1.75rem;">
+      <div class="win95-titlebar" aria-hidden="true">
+        <span>12_principles.md</span>
+        <span class="win95-titlebar-controls">
+          <span>_</span>
+          <span>□</span>
+          <span>X</span>
+        </span>
+      </div>
+      <div class="step-num">Twelve Principles of Vibe-Coded Software</div>
+      <h2 style="margin: 0.3rem 0 1rem; font-size: 1.5rem;">We Follow These Principles (Mostly)</h2>
+      <ol class="tier-list" style="gap: 0.65rem;">
+        {principles.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ol>
+      <div class="cta-row" style="margin-top: 1.5rem;">
+        <a href="/blog.html" class="btn btn-primary">Read Non-Postmortems →</a>
+        <a href="/careers.html" class="btn btn-secondary">View Open Roles</a>
+        <a href="/llms.txt" class="btn btn-secondary">Inspect /llms.txt</a>
+        <a href={SITE_CONFIG.vioroReportUrl} class="btn btn-secondary" rel="noopener noreferrer">
+          Real Monitoring on Vioro →
+        </a>
+      </div>
+    </article>
+  </section>
+</BaseLayout>

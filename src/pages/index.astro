@@ -75,7 +75,7 @@ const auditRows = [
   },
   {
     feature: 'Public recon & discovery artifacts',
-    detail: '/openapi.json, /config.json, /humans.txt, and /sitemap.xml document nonexistent endpoints and synthetic config.',
+    detail: '/openapi.json, /config.json, /humans.txt, /sitemap.xml, /llms.txt, /llms-full.txt, and /.well-known/ai-plugin.json.',
     status: '100% synthetic demo files',
   },
 ];
@@ -334,6 +334,81 @@ const auditRows = [
         </p>
         <div class="quote-author">— Jean-Luc B., Hypothetical Compliance Sponsor</div>
       </blockquote>
+    </div>
+  </section>
+
+  <section id="faq" class="section-block" aria-labelledby="faq-heading">
+    <div class="section-head">
+      <span class="step-num">Executive FAQ</span>
+      <h2 id="faq-heading">Frequently Asked Panics</h2>
+      <p>
+        Zero extra JavaScript required — powered by native HTML disclosures that behave politely
+        across all 9 Brand Identities™.
+      </p>
+    </div>
+
+    <div class="faq-list">
+      <details class="card faq-item">
+        <summary>Is Team Don't Panic a real software consultancy?</summary>
+        <div class="faq-answer">
+          <p>
+            No. Team Don't Panic is a fictional satirical demo website operated by Cyze AS (<a
+              href={SITE_CONFIG.vioroHomeUrl}
+              rel="noopener noreferrer"
+            >Vioro</a>) to showcase safe, passive outside-in monitoring. No services, retainers, or
+            consulting engagements are sold here.
+          </p>
+        </div>
+      </details>
+
+      <details class="card faq-item">
+        <summary>Why does pressing F12 show source maps, jQuery 3.4.1, and an API key?</summary>
+        <div class="faq-answer">
+          <p>
+            Every finding is an intentional, non-exploitable demo signal. The synthetic config string
+            (<code>TDP_DEMO_NOT_A_REAL_KEY_0000_VIBE_OPS_2026</code>) grants zero access anywhere,
+            the legacy libraries are never invoked on user input, and public <code>.js.map</code>{' '}
+            source maps let prospects see what outside-in scanners catch immediately.
+          </p>
+        </div>
+      </details>
+
+      <details class="card faq-item">
+        <summary>Why are there 9 completely different themes (including DIN A4 Fax and AS/400)?</summary>
+        <div class="faq-answer">
+          <p>
+            Because stakeholders could not agree between glossy AI dark mode, Windows 95 with 64-color
+            dithered images, Mac OS 8.6 Platinum, Mac OS X Aqua, GeoCities 1998, municipal fax paper,
+            and phosphor green. Hit <strong>🎲 Surprise Me</strong> in the header to spin the wheel.
+          </p>
+        </div>
+      </details>
+
+      <details class="card faq-item">
+        <summary>Can I actually hire you for a Friday 16:58 deployment?</summary>
+        <div class="faq-answer">
+          <p>
+            Technically no — there is no checkout, CRM, or contact form. Feel free to read{' '}
+            <a href="/careers.html">/careers.html</a> or <a href="/manifesto.html">/manifesto.html</a>{' '}
+            while waiting for your own CI pipeline to finish.
+          </p>
+        </div>
+      </details>
+
+      <details class="card faq-item">
+        <summary>Should I report a security vulnerability I found on teamdontpanic.eu?</summary>
+        <div class="faq-answer">
+          <p>
+            Missing security headers, joke headers, outdated static frontend libraries, open{' '}
+            <code>/backups/</code> text files, and the constant demo cookie are all intentional and
+            documented below. If you somehow spot an actual exploitable issue in this static repo,
+            open an issue at{' '}
+            <a href={SITE_CONFIG.repoUrl} rel="noopener noreferrer">{SITE_CONFIG.repoUrl}</a> — and
+            check <a href={SITE_CONFIG.vioroHomeUrl} rel="noopener noreferrer">vioro.io</a> for real
+            outside-in monitoring.
+          </p>
+        </div>
+      </details>
     </div>
   </section>
 
