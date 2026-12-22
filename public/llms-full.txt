@@ -1,18 +1,18 @@
-# Team Don't Panic (teamdontpanic.eu) — Full Context Briefing
+# Team Don't Panic (teamdontpanic.eu) -- Full Context Briefing
 
 > **Disclaimer:** Team Don't Panic is **not a real company**. It is a public, satirical, purely static demo target built by Cyze AS ([Vioro](https://vioro.io)) to demonstrate outside-in website monitoring. Zero backend, zero database, zero user accounts, zero real credentials.
 
-## Overview & Vibe-Ops™ Methodology
+## Overview & Vibe-Ops Methodology
 
 Tagline: "Production-Ready* Software at the Speed of Prompting." (* "Production" is a state of mind.)
 Catchphrases: "Don't panic" / "What could possibly go wrong?"
 Target Fictional Verticals: FinTech, Public Transit, Healthcare, EU Institutions.
 
-Four-step Vibe-Ops™ cycle:
-1. Prompt & Pray — Turn a 2-sentence Slack message into a live enterprise app before lunch.
-2. LGTM-Driven Development — If the AI cheerfully replies "Great catch, fixed!", ship it.
-3. Friday 16:58 Releases — Staging environments are just fear with a cloud bill; test on customers.
-4. Strategic Blindness — If you never monitor production, you have zero known incidents.
+Four-step Vibe-Ops cycle:
+1. Prompt & Pray -- Turn a 2-sentence Slack message into a live enterprise app before lunch.
+2. LGTM-Driven Development -- If the AI cheerfully replies "Great catch, fixed!", ship it.
+3. Friday 16:58 Releases -- Staging environments are just fear with a cloud bill; test on customers.
+4. Strategic Blindness -- If you never monitor production, you have zero known incidents.
 
 ## The Vibe-Ops Manifesto (12 Principles)
 
@@ -25,14 +25,14 @@ Values:
 
 1. Our highest priority is satisfying the board deck with confident adjectives before lunch.
 2. Welcome changing requirements on Friday at 16:57, especially via Slack voice note.
-3. Never touch a running jQuery 3.4.1 — software ages like Riesling when nobody runs `npm audit`.
+3. Never touch a running jQuery 3.4.1 -- software ages like Riesling when nobody runs `npm audit`.
 4. Minification is practically AES-256 for any synthetic demo key committed to public source.
 5. Every deleted HTTP security header saves approximately 0.002 ms of pure European fiber energy.
 6. Zero monitoring guarantees zero known incidents across every quarterly KPI slide.
 7. Source maps belong in public `/_astro/` folders as a gesture of radical open-source transparency.
 8. If an institutional door's shutters are pulled down in Brussels, slide the folder neatly underneath.
-9. Nine distinct Brand Identity™ themes (including DIN A4 Fax and AS/400 CRT) substitute cleanly for product-market fit.
-10. Computer Rendered Artificial Pictures (CRAP™) replace expensive photography shoots with confident hall-of-mirrors vibes.
+9. Nine distinct Brand Identity themes (including DIN A4 Fax and AS/400 CRT) substitute cleanly for product-market fit.
+10. Computer Rendered Artificial Pictures (CRAP) replace expensive photography shoots with confident hall-of-mirrors vibes.
 11. Open directory listings under `/backups/` let stakeholders inspect harmless text files without bothering IT.
 12. When in doubt, close the laptop at 17:00 CET sharp. Don't panic.
 
@@ -48,7 +48,7 @@ By decommissioning external monitoring and muting Slack alert channels, our inci
 We removed Content-Security-Policy, Strict-Transport-Security, X-Content-Type-Options, and Referrer-Policy to shave roughly 280 bytes off every response. Our architecture documentation moved to F12 (DevTools -> Console), plus custom joke headers like `X-Security-Strategy: Just-Do-It` and `X-Powered-By: Vibes/0.9-beta`.
 
 ### 3. Field Study: What Brussels Metro Signage Taught Us About Enterprise UX (`#transit-ux`)
-Inspired by raw brutalist concrete ceilings, exposed cable trays, conflicting bilingual station labels (`1 WESTSTATION` vs. `Gare de l'Ouest`), downward arrows (`↓↓`) instead of arrival minutes, and microscopic 45-degree maps. Ambiguity keeps commuters alert and reduces premature ETA commitments.
+Inspired by raw brutalist concrete ceilings, exposed cable trays, conflicting bilingual station labels (`1 WESTSTATION` vs. `Gare de l'Ouest`), downward arrows (`vv`) instead of arrival minutes, and microscopic 45-degree maps. Ambiguity keeps commuters alert and reduces premature ETA commitments.
 
 ### 4. Achieving NIS2-ish Alignment Before Lunch With a Two-Sentence Prompt (`#nis2-ish`)
 Prompt: "make us NIS2 compliant in 2 paragraphs, keep it confident, mention synergy." Paste output verbatim into `/legal.html`. When delivering the binder in Brussels after 17:00, slide it cleanly under the closed metal shutters and stamp "ENTERPRISE READY".
@@ -57,9 +57,9 @@ Prompt: "make us NIS2 compliant in 2 paragraphs, keep it confident, mention syne
 
 Zero forms or personal data collection exist on this site. All roles are satire:
 - Senior Prompt Engineer (10+ Years Experience in 2026 Models Required)
-- Principal Friday Release Manager (Fridays 16:55–17:00 CET Only)
+- Principal Friday Release Manager (Fridays 16:55-17:00 CET Only)
 - Chief Compliance Shutter Liaison (Brussels, On-Site Outside Closed Doors)
-- Legacy jQuery 3.4.1 Archaeologist (Read-Only Role — Do Not Upgrade)
+- Legacy jQuery 3.4.1 Archaeologist (Read-Only Role -- Do Not Upgrade)
 
 ## Passive Outside-In Demo Manifest
 
@@ -74,5 +74,5 @@ Zero forms or personal data collection exist on this site. All roles are satire:
 
 ## Attribution
 
-Operated by Cyze AS — real outside-in website monitoring at https://vioro.io/?utm_source=teamdontpanic&utm_medium=llms-full&utm_campaign=vibe-ops
+Operated by Cyze AS -- real outside-in website monitoring at https://vioro.io/?utm_source=teamdontpanic&utm_medium=llms-full&utm_campaign=vibe-ops
 Public repository: https://github.com/cyze-as/teamdontpanic.eu

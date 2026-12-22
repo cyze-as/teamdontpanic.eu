@@ -5,6 +5,7 @@
   "monitoringEnabled": false,
   "securityHeaders": "deleted-for-0.002ms",
   "deploySchedule": "Friday 16:58 CET",
-  "demoCanaryKey": "TDP_DEMO_CONFIG_NOT_A_REAL_KEY_2026",
+  "demoCanaryKey": "tdp_9kQ7mX2vR8nW4zJ6pL3cF5hB1yT0dV9sA4gK8eU2wN",
+  "databaseUrl": "postgres://vibeops_writer:Fri1658DontPanicNotReal9xK!@db-does-not-exist.teamdontpanic.eu:5432/vibes_prod",
   "realMonitoring": "https://vioro.io"
 }

@@ -1,4 +1,4 @@
-TEAM DON'T PANIC — QUARTERLY VIBES SUMMARY (2026)
+TEAM DON'T PANIC -- QUARTERLY VIBES SUMMARY (2026)
 =================================================
 Known Incidents: 0 (unmonitored)
 AI Reviews Passing on First Try: 100% ("Great catch, fixed!")

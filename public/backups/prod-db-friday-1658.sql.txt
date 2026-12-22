@@ -1,4 +1,4 @@
--- Team Don't Panic — Friday 16:58 "Database Backup"
+-- Team Don't Panic -- Friday 16:58 "Database Backup"
 -- Spoiler: this site is 100% static HTML/CSS/JS. Zero database exists.
 
 -- CREATE TABLE incidents (id INT PRIMARY KEY, summary TEXT);

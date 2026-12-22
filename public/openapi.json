@@ -3,7 +3,7 @@
   "info": {
     "title": "Team Don't Panic Fictional Vibe-Ops API",
     "version": "0.9.0-beta",
-    "description": "Satirical OpenAPI spec shipped on teamdontpanic.eu. This site is strictly static — none of these endpoints actually exist. Built as a passive outside-in monitoring demo by Vioro (https://vioro.io)."
+    "description": "Satirical OpenAPI spec shipped on teamdontpanic.eu. This site is strictly static -- none of these endpoints actually exist. Built as a passive outside-in monitoring demo by Vioro (https://vioro.io)."
   },
   "servers": [
     {
@@ -18,7 +18,7 @@
         "description": "Nonexistent satirical endpoint. Skips staging and tests in spirit only.",
         "responses": {
           "200": {
-            "description": "LGTM — laptop closed."
+            "description": "LGTM -- laptop closed."
           }
         }
       }
@@ -40,7 +40,7 @@
         "description": "Returns a copy-pasted paragraph inspired by /legal.html.",
         "responses": {
           "200": {
-            "description": "NIS2-ish Adjacent™ confirmation."
+            "description": "NIS2-ish Adjacent confirmation."
           }
         }
       }

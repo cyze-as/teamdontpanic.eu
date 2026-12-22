@@ -2,7 +2,8 @@ import { SITE_CONFIG } from '../config/site';
 
 interface TeamDontPanicConfig {
   apiKey: string;
-  billingToken: string;
+  databaseUrl: string;
+  authorization: string;
   securityStrategy: string;
   stagingEnvironment: string;
   deployWindow: string;
@@ -17,8 +18,11 @@ declare global {
 }
 
 export const DEMO_CONFIG: TeamDontPanicConfig = {
-  apiKey: 'TDP_DEMO_NOT_A_REAL_KEY_0000_VIBE_OPS_2026',
-  billingToken: 'teamdontpanic_synthetic_canary_token_not_secret',
+  apiKey: 'tdp_9kQ7mX2vR8nW4zJ6pL3cF5hB1yT0dV9sA4gK8eU2wN',
+  databaseUrl:
+    'postgres://vibeops_writer:Fri1658DontPanicNotReal9xK!@db-does-not-exist.teamdontpanic.eu:5432/vibes_prod',
+  authorization:
+    'Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiJ0ZWFtZG9udHBhbmljLWRlbW8iLCJyb2xlIjoiY2hpZWZfdmliZV9vZmZpY2VyIiwibm90ZSI6Im5vdF9hX3JlYWxfc2VjcmV0In0.tdpSynthDemoSig9kQ7mX2vR8nW4zJ6pL3c',
   securityStrategy: 'Just-Do-It',
   stagingEnvironment: 'production',
   deployWindow: 'Friday 16:58 CET',
