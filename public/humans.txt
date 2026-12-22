@@ -1,0 +1,14 @@
+/* TEAM */
+Role: Chief Vibe Officer
+Company: Team Don't Panic (fictional satirical demo)
+Location: Brussels / Berlin (wherever the shutters are closed)
+
+/* REAL OPERATOR */
+Organization: Cyze AS (Vioro)
+Site: https://vioro.io
+Source: https://github.com/cyze-as/teamdontpanic.eu
+
+/* SITE */
+Standards: Static HTML, CSS, deliberately outdated JS libraries
+Stack: Astro + React (static output only, zero backend)
+Security Strategy: Just-Do-It (intentional passive demo posture)

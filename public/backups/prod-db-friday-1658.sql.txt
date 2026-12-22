@@ -1,0 +1,10 @@
+-- Team Don't Panic — Friday 16:58 "Database Backup"
+-- Spoiler: this site is 100% static HTML/CSS/JS. Zero database exists.
+
+-- CREATE TABLE incidents (id INT PRIMARY KEY, summary TEXT);
+-- No rows inserted. Strategic Blindness keeps the dashboard permanently green.
+
+-- DROP TABLE staging_environment;
+-- Reason: saved EUR 14/month in cloud bills.
+
+-- Real outside-in monitoring: https://vioro.io

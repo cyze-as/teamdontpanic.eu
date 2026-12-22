@@ -56,7 +56,7 @@ Should an incident theoretically occur, our executive response protocol consists
       </p>
       <ul class="tier-list" style="margin-top: 0.9rem;">
         <li><strong>Zero backend &amp; zero data collection:</strong> No forms submit data, no database exists, and no accounts or logins exist.</li>
-        <li><strong>No analytics or tracking cookies:</strong> This site only uses optional browser <code>localStorage</code> key <code>tdp-theme</code> to remember your selected Brand Identity™ theme.</li>
+        <li><strong>No analytics or tracking cookies:</strong> This site sends one fixed, identical non-tracking demo cookie (<code>tdp_vibe_session=not_a_real_session_dont_panic</code>) intentionally missing security flags for passive scanner demos, plus optional browser <code>localStorage</code>/<code>sessionStorage</code> keys for theme choice and banner/assistant dismissal.</li>
         <li><strong>Safe passive misconfigurations only:</strong> Missing security headers, joke headers, outdated static JS libraries, exposed source maps, and unmistakably synthetic demo config values are intentional.</li>
         <li><strong>Source code:</strong> Inspect everything publicly at <a href={SITE_CONFIG.repoUrl} rel="noopener noreferrer">{SITE_CONFIG.repoUrl}</a>.</li>
       </ul>

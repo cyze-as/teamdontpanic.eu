@@ -299,18 +299,203 @@ html[data-banner-dismissed='1'] .reveal-banner {
   object-fit: cover;
 }
 
-.crap-img-win95 {
+.crap-img-win95,
+.crap-img-fax,
+.crap-img-crt {
   display: none;
 }
 
-html[data-theme='win95'] .crap-img-default {
+html[data-theme='win95'] .crap-img-default,
+html[data-theme='geocities'] .crap-img-default,
+html[data-theme='fax'] .crap-img-default,
+html[data-theme='crt'] .crap-img-default {
   display: none;
 }
 
-html[data-theme='win95'] .crap-img-win95 {
+html[data-theme='win95'] .crap-img-win95,
+html[data-theme='geocities'] .crap-img-win95,
+html[data-theme='fax'] .crap-img-fax,
+html[data-theme='crt'] .crap-img-crt {
   display: block;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
+}
+
+.fax-header-strip,
+.geocities-strip,
+.crt-fkey-bar {
+  display: none;
+}
+
+.status-banner strong {
+  font-size: 1.2rem;
+}
+
+.status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.status-bars {
+  display: grid;
+  grid-template-columns: repeat(30, minmax(0, 1fr));
+  gap: 2px;
+  margin-top: 0.75rem;
+}
+
+.status-bar {
+  display: block;
+  height: 1.45rem;
+  background: #22c55e;
+}
+
+.vibe-cookie-banner {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 80;
+  width: min(340px, calc(100vw - 2rem));
+  padding: 0.9rem 1rem;
+  background: #11162a;
+  color: #e5e7eb;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  border-radius: 0.75rem;
+  box-shadow: 0 12px 30px rgba(2, 6, 23, 0.55);
+  font-size: 0.84rem;
+}
+
+.vibe-cookie-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.vibe-cookie-close {
+  min-width: 1.6rem;
+  min-height: 1.6rem;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.82rem;
+}
+
+.vibe-cookie-copy,
+.vibe-cookie-feedback {
+  margin: 0 0 0.65rem;
+  line-height: 1.4;
+}
+
+.vibe-cookie-feedback {
+  margin-bottom: 0;
+  font-weight: 600;
+}
+
+.vibe-cookie-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.vibe-clippy {
+  display: none;
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 75;
+  width: min(270px, calc(100vw - 2rem));
+  padding: 0.85rem 0.95rem;
+  font-size: 0.82rem;
+}
+
+html[data-theme='win95'] .vibe-clippy,
+html[data-theme='winxp'] .vibe-clippy,
+html[data-theme='macos8'] .vibe-clippy,
+html[data-theme='geocities'] .vibe-clippy {
+  display: block;
+}
+
+.vibe-clippy-body {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.6rem;
+}
+
+.vibe-clippy-bubble {
+  flex: 1 1 auto;
+}
+
+.vibe-clippy-bubble p {
+  margin: 0 0 0.6rem;
+  line-height: 1.38;
+}
+
+.vibe-clippy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.vibe-clippy-svg {
+  flex-shrink: 0;
+}
+
+html[data-theme='win95'] .vibe-cookie-banner,
+html[data-theme='win95'] .vibe-clippy {
+  background: #c0c0c0;
+  color: #000000;
+  border: 2px solid;
+  border-color: #ffffff #404040 #404040 #ffffff;
+  box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080;
+  border-radius: 0;
+}
+
+html[data-theme='win95'] .vibe-cookie-banner .win95-titlebar,
+html[data-theme='win95'] .vibe-clippy .win95-titlebar {
+  margin: -0.9rem -1rem 0.65rem;
+}
+
+html[data-theme='win95'] .vibe-clippy .win95-titlebar {
+  margin: -0.85rem -0.95rem 0.65rem;
+}
+
+html[data-theme='macos8'] .vibe-cookie-banner,
+html[data-theme='macos8'] .vibe-clippy {
+  background: #dddddd;
+  color: #000000;
+  border: 1px solid #000000;
+  box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #999999, 2px 2px 0 rgba(0, 0, 0, 0.45);
+  border-radius: 0;
+}
+
+html[data-theme='macos8'] .vibe-cookie-banner .win95-titlebar {
+  margin: -0.9rem -1rem 0.65rem;
+}
+
+html[data-theme='macos8'] .vibe-clippy .win95-titlebar {
+  margin: -0.85rem -0.95rem 0.65rem;
+}
+
+html[data-theme='macosx'] .vibe-cookie-banner {
+  background: repeating-linear-gradient(180deg, #ffffff 0px, #ffffff 2px, #f2f4f8 2px, #f2f4f8 4px);
+  color: #1b222c;
+  border: 1px solid rgba(0, 0, 0, 0.28);
+  border-radius: 10px 10px 6px 6px;
+  box-shadow: 0 12px 28px rgba(7, 29, 64, 0.32);
+}
+
+html[data-theme='macosx'] .vibe-cookie-banner .win95-titlebar {
+  margin: -0.9rem -1rem 0.65rem;
+}
+
+html[data-theme='raw'] .vibe-cookie-banner {
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #000000;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .crap-caption {
@@ -1384,6 +1569,652 @@ html[data-theme='macosx'] .site-footer {
 }
 
 /* ==========================================================================
+   Theme 6: Windows XP Luna (2001)
+   ========================================================================== */
+
+html[data-theme='winxp'] body {
+  background: linear-gradient(180deg, #3a7bd5 0%, #6eb5ff 55%, #55a630 56%, #3f8f29 100%) fixed;
+  color: #1a1a1a;
+  font-family: Tahoma, Verdana, 'Segoe UI', Arial, sans-serif;
+}
+
+html[data-theme='winxp'] a {
+  color: #003399;
+}
+
+html[data-theme='winxp'] .reveal-banner {
+  background: #ffffe1;
+  color: #000000;
+  border-bottom: 1px solid #aca899;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+html[data-theme='winxp'] .site-header {
+  background: linear-gradient(180deg, #3c8cf4 0%, #245edb 18%, #1d51c9 86%, #1941a5 100%);
+  border-top: 1px solid #6ba6ff;
+  border-bottom: 2px solid #0d2b75;
+  color: #ffffff;
+}
+
+html[data-theme='winxp'] .brand-link {
+  color: #ffffff;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme='winxp'] .brand-badge {
+  background: linear-gradient(180deg, #5ec443 0%, #379923 50%, #2d801b 100%);
+  color: #ffffff;
+  border: 1px solid #1e5e12;
+  border-radius: 4px 12px 12px 4px;
+  font-style: italic;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55);
+}
+
+html[data-theme='winxp'] .nav-links a {
+  color: #ffffff;
+  text-decoration: none;
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+}
+
+html[data-theme='winxp'] .nav-links a:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+html[data-theme='winxp'] .theme-switcher select,
+html[data-theme='winxp'] .field-select {
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #7f9db9;
+  border-radius: 2px;
+}
+
+html[data-theme='winxp'] .card,
+html[data-theme='winxp'] .kpi-card,
+html[data-theme='winxp'] .crap-figure,
+html[data-theme='winxp'] .tier-notice,
+html[data-theme='winxp'] .verdict-box,
+html[data-theme='winxp'] .prompt-transcript,
+html[data-theme='winxp'] .hero-copy-box,
+html[data-theme='winxp'] .section-head,
+html[data-theme='winxp'] .vibe-cookie-banner,
+html[data-theme='winxp'] .vibe-clippy {
+  background: #ece9d8;
+  color: #1a1a1a;
+  border: 2px solid #0054e3;
+  border-radius: 8px 8px 0 0;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.28);
+}
+
+html[data-theme='winxp'] .hero-copy-box,
+html[data-theme='winxp'] .section-head {
+  padding: 1.25rem;
+}
+
+html[data-theme='winxp'] .win95-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: linear-gradient(180deg, #3c8cf4 0%, #0058e6 20%, #0054e3 82%, #003cb3 100%);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+  padding: 0.3rem 0.45rem;
+  border-radius: 5px 5px 0 0;
+  margin: -1.25rem -1.25rem 0.9rem;
+}
+
+html[data-theme='winxp'] .crap-figure .win95-titlebar {
+  margin: 0;
+}
+
+html[data-theme='winxp'] .vibe-cookie-banner .win95-titlebar {
+  margin: -0.9rem -1rem 0.65rem;
+}
+
+html[data-theme='winxp'] .vibe-clippy .win95-titlebar {
+  margin: -0.85rem -0.95rem 0.65rem;
+}
+
+html[data-theme='winxp'] .win95-titlebar-controls {
+  display: inline-flex;
+  gap: 3px;
+}
+
+html[data-theme='winxp'] .win95-titlebar-controls span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  border: 1px solid #ffffff;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #6ea5ff 0%, #2b6be6 100%);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+html[data-theme='winxp'] .win95-titlebar-controls span:nth-child(3) {
+  background: linear-gradient(180deg, #f07b62 0%, #d83b1c 100%);
+}
+
+html[data-theme='winxp'] .pill {
+  background: #ffffff;
+  color: #003c74;
+  border: 1px solid #7f9db9;
+  border-radius: 3px;
+}
+
+html[data-theme='winxp'] .btn,
+html[data-theme='winxp'] .reveal-dismiss {
+  background: linear-gradient(180deg, #ffffff 0%, #ece9d8 100%);
+  color: #000000;
+  border: 1px solid #003c74;
+  border-radius: 3px;
+}
+
+html[data-theme='winxp'] .btn:hover,
+html[data-theme='winxp'] .reveal-dismiss:hover {
+  outline: 2px solid #f8b330;
+  outline-offset: -2px;
+}
+
+html[data-theme='winxp'] .btn-primary {
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px #6ea5ff;
+}
+
+html[data-theme='winxp'] .btn-danger {
+  color: #a40000;
+}
+
+html[data-theme='winxp'] .deploy-log {
+  background: #000000;
+  color: #c0c0c0;
+  border: 1px solid #7f9db9;
+  font-family: 'Lucida Console', 'Courier New', monospace;
+}
+
+html[data-theme='winxp'] .countdown-readout {
+  font-family: 'Lucida Console', 'Courier New', monospace;
+  color: #003c74;
+}
+
+html[data-theme='winxp'] .audit-table {
+  background: #ffffff;
+  border: 1px solid #7f9db9;
+}
+
+html[data-theme='winxp'] .audit-table th,
+html[data-theme='winxp'] .audit-table td {
+  border-bottom: 1px solid #d4d0c8;
+}
+
+html[data-theme='winxp'] .audit-table th {
+  background: linear-gradient(180deg, #ffffff 0%, #d8d5c7 100%);
+}
+
+html[data-theme='winxp'] .site-footer {
+  background: linear-gradient(180deg, #3c8cf4 0%, #1941a5 100%);
+  color: #ffffff;
+  border-top: 2px solid #6ba6ff;
+}
+
+html[data-theme='winxp'] .site-footer a {
+  color: #ffff99;
+}
+
+/* ==========================================================================
+   Theme 7: GeoCities 1998 (Under Construction™)
+   ========================================================================== */
+
+html[data-theme='geocities'] body {
+  background-color: #000014;
+  background-image:
+    radial-gradient(#ffffff 1px, transparent 1px),
+    radial-gradient(#00ffff 1px, transparent 1px),
+    radial-gradient(#ffff00 1px, transparent 1px);
+  background-size: 90px 90px, 140px 140px, 210px 210px;
+  background-position: 0 0, 40px 55px, 18px 80px;
+  color: #00ff00;
+  font-family: 'Comic Sans MS', 'Chalkboard SE', 'Courier New', cursive, monospace;
+}
+
+html[data-theme='geocities'] a {
+  color: #00ffff;
+  text-decoration: underline;
+}
+
+html[data-theme='geocities'] a:visited {
+  color: #ff66ff;
+}
+
+html[data-theme='geocities'] .geocities-strip {
+  display: block;
+  text-align: center;
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  padding: 0.35rem 0.75rem;
+  background: repeating-linear-gradient(-45deg, #ffff00 0px, #ffff00 12px, #000000 12px, #000000 24px);
+}
+
+html[data-theme='geocities'] .geocities-strip span {
+  display: inline-block;
+  background: #000000;
+  color: #ffff00;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid #ffff00;
+}
+
+html[data-theme='geocities'] .reveal-banner {
+  background: #ff00ff;
+  color: #ffff00;
+  border-bottom: 3px ridge #00ffff;
+}
+
+html[data-theme='geocities'] .site-header {
+  background: #000080;
+  border-bottom: 4px ridge #ffff00;
+}
+
+html[data-theme='geocities'] .brand-link {
+  color: #ffff00;
+  text-decoration: none;
+}
+
+html[data-theme='geocities'] .brand-badge {
+  background: #ff0000;
+  color: #ffff00;
+  border: 2px outset #ffffff;
+}
+
+html[data-theme='geocities'] .nav-links a {
+  color: #00ff00;
+  font-weight: 700;
+}
+
+html[data-theme='geocities'] .theme-switcher select,
+html[data-theme='geocities'] .field-select {
+  background: #000000;
+  color: #00ff00;
+  border: 2px inset #00ffff;
+  border-radius: 0;
+}
+
+html[data-theme='geocities'] .card,
+html[data-theme='geocities'] .kpi-card,
+html[data-theme='geocities'] .crap-figure,
+html[data-theme='geocities'] .tier-notice,
+html[data-theme='geocities'] .verdict-box,
+html[data-theme='geocities'] .prompt-transcript,
+html[data-theme='geocities'] .hero-copy-box,
+html[data-theme='geocities'] .section-head,
+html[data-theme='geocities'] .vibe-cookie-banner,
+html[data-theme='geocities'] .vibe-clippy {
+  background: #140033;
+  color: #00ff00;
+  border: 3px ridge #ff00ff;
+  border-radius: 0;
+}
+
+html[data-theme='geocities'] .hero-copy-box,
+html[data-theme='geocities'] .section-head {
+  padding: 1.25rem;
+}
+
+html[data-theme='geocities'] .hero-title,
+html[data-theme='geocities'] .section-head h2,
+html[data-theme='geocities'] .kpi-value {
+  color: #ffff00;
+}
+
+html[data-theme='geocities'] .pill {
+  background: #0000aa;
+  color: #00ffff;
+  border: 2px dashed #ffff00;
+  border-radius: 0;
+}
+
+html[data-theme='geocities'] .btn,
+html[data-theme='geocities'] .reveal-dismiss {
+  background: #c0c0c0;
+  color: #000000;
+  border: 3px outset #ffffff;
+  border-radius: 0;
+  font-weight: 800;
+}
+
+html[data-theme='geocities'] .btn-primary {
+  background: #00ff00;
+  color: #000000;
+}
+
+html[data-theme='geocities'] .btn-danger {
+  background: #ff0000;
+  color: #ffff00;
+}
+
+html[data-theme='geocities'] .deploy-log {
+  background: #000000;
+  color: #ffff00;
+  border: 2px dashed #00ffff;
+  font-family: 'Courier New', monospace;
+}
+
+html[data-theme='geocities'] .countdown-readout {
+  color: #ff66ff;
+}
+
+html[data-theme='geocities'] .audit-table {
+  background: #000066;
+  color: #00ffff;
+  border: 2px solid #ffff00;
+}
+
+html[data-theme='geocities'] .audit-table th,
+html[data-theme='geocities'] .audit-table td {
+  border: 1px dashed #ff00ff;
+}
+
+html[data-theme='geocities'] .site-footer {
+  background: #000066;
+  color: #ffff00;
+  border-top: 4px ridge #00ffff;
+}
+
+/* ==========================================================================
+   Theme 8: DIN A4 Behörden-Fax (Amt Edition)
+   ========================================================================== */
+
+html[data-theme='fax'] body {
+  background: #f6f4ec repeating-linear-gradient(180deg, transparent 0px, transparent 27px, rgba(20, 20, 18, 0.04) 27px, rgba(20, 20, 18, 0.04) 28px);
+  color: #141412;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+html[data-theme='fax'] a {
+  color: #141412;
+  text-decoration: underline;
+}
+
+html[data-theme='fax'] .fax-header-strip {
+  display: block;
+  text-align: center;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  background: #eeebe0;
+  color: #141412;
+  border-bottom: 3px double #141412;
+}
+
+html[data-theme='fax'] .reveal-banner {
+  background: #f6f4ec;
+  color: #141412;
+  border-bottom: 2px solid #141412;
+}
+
+html[data-theme='fax'] .site-header {
+  background: #f6f4ec;
+  border-bottom: 2px solid #141412;
+}
+
+html[data-theme='fax'] .brand-link {
+  color: #141412;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+html[data-theme='fax'] .brand-badge {
+  border: 2px solid #141412;
+  color: #141412;
+}
+
+html[data-theme='fax'] .theme-switcher select,
+html[data-theme='fax'] .field-select {
+  background: #f6f4ec;
+  color: #141412;
+  border: 1px solid #141412;
+  border-radius: 0;
+}
+
+html[data-theme='fax'] .card,
+html[data-theme='fax'] .kpi-card,
+html[data-theme='fax'] .crap-figure,
+html[data-theme='fax'] .tier-notice,
+html[data-theme='fax'] .verdict-box,
+html[data-theme='fax'] .prompt-transcript,
+html[data-theme='fax'] .hero-copy-box,
+html[data-theme='fax'] .section-head,
+html[data-theme='fax'] .vibe-cookie-banner {
+  background: #f6f4ec;
+  color: #141412;
+  border: 1px solid #141412;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html[data-theme='fax'] .hero-copy-box,
+html[data-theme='fax'] .section-head {
+  padding: 1.25rem;
+}
+
+html[data-theme='fax'] .crap-figure img {
+  border-bottom: 1px solid #141412;
+}
+
+html[data-theme='fax'] .pill {
+  color: #9e1b1b;
+  border: 2px solid #9e1b1b;
+  background: transparent;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 0;
+}
+
+html[data-theme='fax'] .btn,
+html[data-theme='fax'] .reveal-dismiss {
+  background: #f6f4ec;
+  color: #141412;
+  border: 2px solid #141412;
+  border-radius: 0;
+  text-transform: uppercase;
+}
+
+html[data-theme='fax'] .btn-primary {
+  background: #141412;
+  color: #f6f4ec;
+}
+
+html[data-theme='fax'] .btn-danger {
+  color: #9e1b1b;
+  border-color: #9e1b1b;
+}
+
+html[data-theme='fax'] .deploy-log {
+  background: #eeebe0;
+  color: #141412;
+  border: 1px dashed #141412;
+}
+
+html[data-theme='fax'] .status-bar {
+  background: #141412;
+}
+
+html[data-theme='fax'] .audit-table th,
+html[data-theme='fax'] .audit-table td {
+  border: 1px solid #141412;
+}
+
+html[data-theme='fax'] .site-footer {
+  background: #eeebe0;
+  border-top: 3px double #141412;
+  color: #141412;
+}
+
+/* ==========================================================================
+   Theme 9: AS/400 Green-Screen CRT (80×24)
+   ========================================================================== */
+
+html[data-theme='crt'] body {
+  background: #040a05;
+  color: #33ff66;
+  font-family: 'Courier New', 'Lucida Console', Monaco, monospace;
+  text-shadow: 0 0 6px rgba(51, 255, 102, 0.35);
+}
+
+html[data-theme='crt'] body::after {
+  content: '';
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.22) 2px,
+    rgba(0, 0, 0, 0.22) 4px
+  );
+}
+
+html[data-theme='crt'] a {
+  color: #7aff9a;
+  text-decoration: underline;
+}
+
+html[data-theme='crt'] .reveal-banner {
+  background: #061409;
+  color: #7aff9a;
+  border-bottom: 1px solid #33ff66;
+}
+
+html[data-theme='crt'] .site-header {
+  background: #040a05;
+  border-bottom: 2px solid #22b548;
+}
+
+html[data-theme='crt'] .brand-link {
+  color: #33ff66;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+html[data-theme='crt'] .brand-badge {
+  border: 1px solid #33ff66;
+  background: #33ff66;
+  color: #040a05;
+  text-shadow: none;
+}
+
+html[data-theme='crt'] .theme-switcher select,
+html[data-theme='crt'] .field-select {
+  background: #040a05;
+  color: #33ff66;
+  border: 1px solid #33ff66;
+  border-radius: 0;
+}
+
+html[data-theme='crt'] .card,
+html[data-theme='crt'] .kpi-card,
+html[data-theme='crt'] .crap-figure,
+html[data-theme='crt'] .tier-notice,
+html[data-theme='crt'] .verdict-box,
+html[data-theme='crt'] .prompt-transcript,
+html[data-theme='crt'] .hero-copy-box,
+html[data-theme='crt'] .section-head,
+html[data-theme='crt'] .vibe-cookie-banner {
+  background: #061208;
+  color: #33ff66;
+  border: 1px solid #22b548;
+  border-radius: 0;
+  box-shadow: inset 0 0 0 1px rgba(51, 255, 102, 0.14);
+}
+
+html[data-theme='crt'] .hero-copy-box,
+html[data-theme='crt'] .section-head {
+  padding: 1.25rem;
+}
+
+html[data-theme='crt'] .crap-figure img {
+  border-bottom: 1px solid #22b548;
+}
+
+html[data-theme='crt'] .pill {
+  background: transparent;
+  color: #7aff9a;
+  border: 1px solid #33ff66;
+  border-radius: 0;
+  text-transform: uppercase;
+}
+
+html[data-theme='crt'] .btn,
+html[data-theme='crt'] .reveal-dismiss {
+  background: #040a05;
+  color: #33ff66;
+  border: 1px solid #33ff66;
+  border-radius: 0;
+  text-transform: uppercase;
+}
+
+html[data-theme='crt'] .btn-primary,
+html[data-theme='crt'] .btn:hover,
+html[data-theme='crt'] .reveal-dismiss:hover {
+  background: #33ff66;
+  color: #040a05;
+  text-shadow: none;
+}
+
+html[data-theme='crt'] .deploy-log {
+  background: #020603;
+  color: #7aff9a;
+  border: 1px dashed #33ff66;
+}
+
+html[data-theme='crt'] .status-bar {
+  background: #33ff66;
+}
+
+html[data-theme='crt'] .audit-table th,
+html[data-theme='crt'] .audit-table td {
+  border: 1px solid #22b548;
+}
+
+html[data-theme='crt'] .site-footer {
+  background: #040a05;
+  border-top: 2px solid #22b548;
+  color: #33ff66;
+  padding-bottom: 3rem;
+}
+
+html[data-theme='crt'] .crt-fkey-bar {
+  display: block;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 95;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: #061409;
+  color: #33ff66;
+  border-top: 1px solid #33ff66;
+  white-space: nowrap;
+  overflow-x: auto;
+}
+
+html[data-theme='crt'] .vibe-cookie-banner {
+  bottom: 2.75rem;
+}
+
+/* ==========================================================================
    Theme 3: Raw HTML 1.0 — Zero-CSS Budget (Black Times New Roman)
    ========================================================================== */
 
@@ -1557,5 +2388,31 @@ html[data-theme='raw'] .site-footer {
   html[data-theme='synergy'] .card-tilted,
   html[data-theme='synergy'] .card-tilted-alt {
     transform: none;
+  }
+
+  .vibe-cookie-banner {
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    width: auto;
+  }
+
+  .vibe-clippy {
+    display: none !important;
+  }
+
+  html[data-cookie-ack='1'][data-theme='win95'] .vibe-clippy,
+  html[data-cookie-ack='1'][data-theme='winxp'] .vibe-clippy,
+  html[data-cookie-ack='1'][data-theme='macos8'] .vibe-clippy,
+  html[data-cookie-ack='1'][data-theme='geocities'] .vibe-clippy {
+    display: block !important;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    width: auto;
+  }
+
+  .status-bars {
+    grid-template-columns: repeat(15, minmax(0, 1fr));
   }
 }

@@ -2,6 +2,8 @@
 import '../styles/themes.css';
 import { DEFAULT_THEME, SITE_CONFIG } from '../config/site';
 import ThemeSwitcher from '../components/ThemeSwitcher';
+import VibeCookieBanner from '../components/VibeCookieBanner';
+import VibeClippy from '../components/VibeClippy';
 
 interface Props {
   title?: string;
@@ -12,6 +14,11 @@ const {
   title = "Team Don't Panic — Europe's #1 Vibe-Coded Software Consultancy",
   description = "Production-Ready* Software at the Speed of Prompting. Fictional satirical demo website by Vioro showcasing safe, passive outside-in misconfigurations.",
 } = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://teamdontpanic.eu').toString();
+const ogImageUrl = 'https://teamdontpanic.eu/images/crap/vibe-ops-war-room.jpg';
+const ogImageAlt =
+  'Glossy dark-blue corporate tech war room with holographic LGTM screens behind a chaotic server rack wrapped in neon duct tape and Friday 16:58 sticky notes.';
 ---
 
 <!doctype html>
@@ -21,8 +28,24 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Team Don't Panic" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="720" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
 
     <!--
       ======================================================================
@@ -33,6 +56,9 @@ const {
       - Source maps are publicly served for "open-source transparency".
       - Legacy static JS libraries (jQuery 3.4.1, Lodash 4.17.15,
         Moment 2.29.1) are loaded purely for nostalgia and demo scans.
+      - Fixed non-tracking demo cookie: tdp_vibe_session (missing flags).
+      - Public recon Easter eggs: /backups/, /openapi.json, /config.json,
+        /humans.txt, /sitemap.xml, /status.html
       - Synthetic demo key (NOT A REAL SECRET):
           TDP_DEMO_NOT_A_REAL_KEY_0000_VIBE_OPS_2026
       - Real product: https://vioro.io
@@ -41,7 +67,7 @@ const {
 
     <script is:inline>
       (function () {
-        var allowed = ['synergy', 'win95', 'macos8', 'macosx', 'raw'];
+        var allowed = ['synergy', 'win95', 'winxp', 'macos8', 'macosx', 'geocities', 'fax', 'crt', 'raw'];
         var theme = 'synergy';
         try {
           var param = new URLSearchParams(window.location.search).get('theme');
@@ -56,6 +82,9 @@ const {
           }
           if (window.sessionStorage.getItem('tdp-banner-dismissed') === '1') {
             document.documentElement.dataset.bannerDismissed = '1';
+          }
+          if (window.sessionStorage.getItem('tdp-cookie-ack') === '1') {
+            document.documentElement.dataset.cookieAck = '1';
           }
         } catch (err) {
           // Storage disabled — stick with default theme.
@@ -74,6 +103,14 @@ const {
       TODO(daniel): move staging environment off production before Monday.
       UPDATE: it's Friday 16:58 CET. Closing laptop. Don't panic.
     -->
+
+    <div class="fax-header-strip" aria-hidden="true">
+      FAX TRANSMISSION · FROM: TEAM DONT PANIC GMBH I.GR. · TO: +49 30 000000 · PAGE 01/01 · FRI 16:58 CET
+    </div>
+
+    <div class="geocities-strip" aria-hidden="true">
+      <span>🚧 UNDER CONSTRUCTION SINCE FRIDAY 16:58 · BEST VIEWED IN NETSCAPE NAVIGATOR 4.0 AT 800×600 · VISITOR #000042 🚧</span>
+    </div>
 
     <div class="reveal-banner" role="region" aria-label="Demo site disclaimer">
       <div class="reveal-banner-inner">
@@ -124,6 +161,7 @@ const {
           <a href="/#services">Services</a>
           <a href="/#case-studies">Case Studies</a>
           <a href="/#crap-gallery">CRAP™</a>
+          <a href="/status.html">/status.html</a>
           <a href="/legal.html">/legal.html</a>
         </nav>
 
@@ -143,13 +181,23 @@ const {
           No backend, no database, no real user accounts, and no real credentials.
         </div>
         <div class="footer-links">
+          <a href="/status.html">Status</a>
           <a href="/legal.html">NIS2-ish &amp; Real Disclaimer</a>
+          <a href="/backups/">/backups/</a>
+          <a href="/openapi.json">openapi.json</a>
           <a href="/robots.txt">robots.txt</a>
           <a href={SITE_CONFIG.repoUrl} rel="noopener noreferrer">Public Source Repo</a>
           <a href={SITE_CONFIG.vioroHomeUrl} rel="noopener noreferrer">Vioro.io</a>
         </div>
       </div>
     </footer>
+
+    <div class="crt-fkey-bar" aria-hidden="true">
+      F1=HELP &nbsp; F3=EXIT &nbsp; F5=SHIP-PROD &nbsp; F8=SKIP-TESTS &nbsp; F12=DEVTOOLS
+    </div>
+
+    <VibeCookieBanner client:load />
+    <VibeClippy client:load />
 
     <script>
       import '../scripts/devtools-easter-eggs';

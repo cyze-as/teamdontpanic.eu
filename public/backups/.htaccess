@@ -1,0 +1,3 @@
+# Intentionally expose directory listing ONLY for this satirical demo folder.
+Options +Indexes
+IndexOptions FancyIndexing NameWidth=* DescriptionWidth=*

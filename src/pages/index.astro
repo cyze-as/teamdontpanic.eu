@@ -63,6 +63,21 @@ const auditRows = [
     detail: 'robots.txt allows all crawlers (Allow: /) and /.well-known/security.txt is intentionally absent.',
     status: 'Ready for outside-in scans',
   },
+  {
+    feature: 'Open Apache directory listing (/backups/)',
+    detail: 'Options +Indexes enabled strictly inside /backups/ with harmless satirical text files.',
+    status: 'Zero real backups / data',
+  },
+  {
+    feature: 'Insecure non-tracking demo cookie',
+    detail: 'Fixed constant Set-Cookie: tdp_vibe_session=not_a_real_session_dont_panic; Path=/ omitting Secure, HttpOnly, and SameSite.',
+    status: 'Constant value / zero tracking',
+  },
+  {
+    feature: 'Public recon & discovery artifacts',
+    detail: '/openapi.json, /config.json, /humans.txt, and /sitemap.xml document nonexistent endpoints and synthetic config.',
+    status: '100% synthetic demo files',
+  },
 ];
 ---
 
@@ -86,8 +101,8 @@ const auditRows = [
         ambiguous Friday afternoon vibes into live static artifacts with maximum confidence.
       </p>
       <p class="hero-footnote">
-        * "Production" is a state of mind. Try switching the <strong>Brand Identity™</strong> dropdown above
-        for Windows 95, Mac OS 8.6, Mac OS X Aqua, or zero-CSS Times New Roman.
+        * "Production" is a state of mind. Try the <strong>Brand Identity™</strong> dropdown above
+        for Windows 95, XP, Mac OS 8.6/X, GeoCities, Fax, CRT, or Raw HTML.
       </p>
       <div class="vertical-pills" aria-label="Target verticals">
         <span class="pill">FinTech</span>
@@ -116,6 +131,8 @@ const auditRows = [
       </div>
       <img class="crap-img-default" src={heroCrap.src} alt={heroCrap.alt} width="1280" height="720" loading="eager" />
       <img class="crap-img-win95" src={heroCrap.win95Src} alt={heroCrap.alt} width="480" height="270" loading="lazy" />
+      <img class="crap-img-fax" src={heroCrap.faxSrc} alt={heroCrap.alt} width="480" height="270" loading="lazy" />
+      <img class="crap-img-crt" src={heroCrap.crtSrc} alt={heroCrap.alt} width="480" height="270" loading="lazy" />
       <figcaption class="crap-caption">
         <strong>{heroCrap.badge} · {heroCrap.title}</strong>
         {heroCrap.caption}
@@ -224,6 +241,8 @@ const auditRows = [
         </div>
         <img class="crap-img-default" src={transitCrap.src} alt={transitCrap.alt} width="1280" height="720" loading="lazy" />
         <img class="crap-img-win95" src={transitCrap.win95Src} alt={transitCrap.alt} width="480" height="270" loading="lazy" />
+        <img class="crap-img-fax" src={transitCrap.faxSrc} alt={transitCrap.alt} width="480" height="270" loading="lazy" />
+        <img class="crap-img-crt" src={transitCrap.crtSrc} alt={transitCrap.alt} width="480" height="270" loading="lazy" />
         <figcaption class="crap-caption">
           <strong>{transitCrap.badge} · {transitCrap.title}</strong>
           {transitCrap.caption}
@@ -245,6 +264,8 @@ const auditRows = [
         </div>
         <img class="crap-img-default" src={shuttersCrap.src} alt={shuttersCrap.alt} width="1280" height="720" loading="lazy" />
         <img class="crap-img-win95" src={shuttersCrap.win95Src} alt={shuttersCrap.alt} width="480" height="270" loading="lazy" />
+        <img class="crap-img-fax" src={shuttersCrap.faxSrc} alt={shuttersCrap.alt} width="480" height="270" loading="lazy" />
+        <img class="crap-img-crt" src={shuttersCrap.crtSrc} alt={shuttersCrap.alt} width="480" height="270" loading="lazy" />
         <figcaption class="crap-caption">
           <strong>{shuttersCrap.badge} · {shuttersCrap.title}</strong>
           {shuttersCrap.caption}

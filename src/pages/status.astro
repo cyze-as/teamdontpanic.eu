@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../config/site';
+
+const services = [
+  {
+    name: 'Production (= Staging)',
+    status: '100.00% Uptime*',
+    note: 'Customers double as our QA department every weekday after 16:58 CET.',
+  },
+  {
+    name: 'External Monitoring & Alerting',
+    status: 'Operational (Uninstalled)',
+    note: 'Zero alerts fired since launch. Strategic Blindness SLA exceeded.',
+  },
+  {
+    name: 'HTTP Security Headers',
+    status: 'Streamlined (Deleted)',
+    note: 'Removed CSP, HSTS, X-Content-Type-Options, and Referrer-Policy to save 0.002 ms.',
+  },
+  {
+    name: 'Brussels Compliance Shutters',
+    status: 'Closed (On Schedule)',
+    note: 'Slide urgent NIS2-ish paperwork neatly underneath the bottom gap.',
+  },
+  {
+    name: 'Legacy jQuery 3.4.1 Runtime',
+    status: 'Emotionally Supported',
+    note: 'Loaded on every page without ever being called. Never touch a running system.',
+  },
+];
+
+const bars = Array.from({ length: 30 }, (_, index) => index);
+---
+
+<BaseLayout
+  title="System Status — 100.00% Uptime (Unverified) | Team Don't Panic"
+  description="Satirical status dashboard reporting 100.00% unverified uptime across Team Don't Panic demo services."
+>
+  <section class="section-block" style="margin-top: 1rem;">
+    <div class="section-head">
+      <span class="step-num">Unverified Telemetry Portal</span>
+      <h1>System Status — 100.00% Uptime (Unverified)</h1>
+      <p>
+        If nobody monitors production from the outside, every bar stays green forever. That is
+        simply executive-grade math.
+      </p>
+    </div>
+
+    <div class="card status-banner" style="margin-bottom: 1.5rem;">
+      <div class="win95-titlebar" aria-hidden="true">
+        <span>status_dashboard.exe</span>
+        <span class="win95-titlebar-controls">
+          <span>_</span>
+          <span>□</span>
+          <span>X</span>
+        </span>
+      </div>
+      <strong>All Systems Operational*</strong>
+      <p style="margin-top: 0.35rem;">
+        *We uninstalled monitoring on Day 1. Refreshing this page confirms nothing except that
+        static HTML still exists.
+      </p>
+    </div>
+
+    <div class="grid-2" style="margin-bottom: 1.5rem;">
+      {services.map((service) => (
+        <article class="card">
+          <div class="win95-titlebar" aria-hidden="true">
+            <span>{service.name.toLowerCase().replace(/[^a-z0-9]+/g, '_')}.svc</span>
+            <span class="win95-titlebar-controls">
+              <span>_</span>
+              <span>□</span>
+              <span>X</span>
+            </span>
+          </div>
+          <div class="status-row">
+            <strong>{service.name}</strong>
+            <span class="pill">{service.status}</span>
+          </div>
+          <div class="status-bars" aria-label="30 unverified uptime bars">
+            {bars.map((bar) => (
+              <span class="status-bar" title={`Day -${30 - bar}: Unchecked (assumed green)`} />
+            ))}
+          </div>
+          <p style="font-size: 0.85rem; margin-top: 0.65rem;">{service.note}</p>
+        </article>
+      ))}
+    </div>
+
+    <article class="card">
+      <div class="win95-titlebar" aria-hidden="true">
+        <span>incidents.log</span>
+        <span class="win95-titlebar-controls">
+          <span>_</span>
+          <span>□</span>
+          <span>X</span>
+        </span>
+      </div>
+      <div class="step-num">Recent Incident History</div>
+      <h2 style="margin: 0.35rem 0 0.75rem; font-size: 1.4rem;">Zero Known Incidents Recorded</h2>
+      <ul class="tier-list">
+        <li><strong>Friday 16:58 CET:</strong> Shipped directly to production with vibes. Laptop closed at 16:59.</li>
+        <li><strong>Saturday:</strong> Ignored Slack. Status remained green.</li>
+        <li><strong>Monday:</strong> Reminded board that absence of evidence equals evidence of excellence.</li>
+      </ul>
+      <div class="cta-row" style="margin-top: 1.25rem;">
+        <a href={SITE_CONFIG.vioroReportUrl} class="btn btn-primary" rel="noopener noreferrer">
+          Want real outside-in monitoring? Try Vioro →
+        </a>
+        <a href="/" class="btn btn-secondary">← Back to home</a>
+      </div>
+    </article>
+  </section>
+</BaseLayout>

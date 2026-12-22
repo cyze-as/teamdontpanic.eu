@@ -42,8 +42,13 @@ jobs:
           for f in \
             dist/index.html \
             dist/legal.html \
+            dist/status.html \
             dist/404.html \
             dist/.htaccess \
+            dist/backups/.htaccess \
+            dist/openapi.json \
+            dist/config.json \
+            dist/sitemap.xml \
             dist/robots.txt \
             dist/vendor/jquery-3.4.1.min.js \
             dist/vendor/lodash-4.17.15.min.js \

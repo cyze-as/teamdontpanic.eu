@@ -1,0 +1,49 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Team Don't Panic Fictional Vibe-Ops API",
+    "version": "0.9.0-beta",
+    "description": "Satirical OpenAPI spec shipped on teamdontpanic.eu. This site is strictly static — none of these endpoints actually exist. Built as a passive outside-in monitoring demo by Vioro (https://vioro.io)."
+  },
+  "servers": [
+    {
+      "url": "https://teamdontpanic.eu",
+      "description": "Fictional static demo target (no backend)"
+    }
+  ],
+  "paths": {
+    "/api/v1/deploy-friday": {
+      "post": {
+        "summary": "Push straight to production at Friday 16:58 CET",
+        "description": "Nonexistent satirical endpoint. Skips staging and tests in spirit only.",
+        "responses": {
+          "200": {
+            "description": "LGTM — laptop closed."
+          }
+        }
+      }
+    },
+    "/api/v1/incidents": {
+      "get": {
+        "summary": "Fetch known production incidents",
+        "description": "Always returns zero when external monitoring is uninstalled.",
+        "responses": {
+          "200": {
+            "description": "Zero known incidents (unverified)."
+          }
+        }
+      }
+    },
+    "/api/v1/nis2-compliance": {
+      "get": {
+        "summary": "Slide compliance inquiry under Parliament shutters",
+        "description": "Returns a copy-pasted paragraph inspired by /legal.html.",
+        "responses": {
+          "200": {
+            "description": "NIS2-ish Adjacent™ confirmation."
+          }
+        }
+      }
+    }
+  }
+}
