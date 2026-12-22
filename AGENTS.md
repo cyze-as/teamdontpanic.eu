@@ -13,6 +13,7 @@ If this repository is ever opened inside a larger workspace directory, the rules
 - **Writing & Copy:** Satirical, deadpan European/Denglisch startup hype, buzzwords, em-dashes, words like `zero`, `sprawl`, or `watchdog`, humorous footnotes, and absurd corporate jargon.
 - **Coding & UX Style:** Fast, deliberately "vibe-coded" static HTML, CSS, and JavaScript. Inline styles, unoptimized markup, playful DevTools comments, exposed source maps, and outdated static frontend libraries are fine — no TDD, refactoring ceremony, or design-system strictness required.
 - **Intentionally Weak *Passive* Web Posture:** Missing HTTP security headers (`CSP`, `HSTS`, `X-Content-Type-Options`, `Referrer-Policy`), joke response headers (`X-Security-Strategy`, `X-Powered-By`), missing `security.txt`, and deliberately sloppy static hygiene are core features of this demo target — **do not "fix" or harden them unless explicitly asked.**
+- **Unrestricted `robots.txt` & Crawling by Design:** Keep `robots.txt` open (`User-agent: *` / `Allow: /`) and pages indexable (no `noindex`), so `VioroBot` can crawl the full demo target and viewers searching for Team Don't Panic find the site. Deadpan/humorous comments in `robots.txt` (e.g., `# Welcome bots, AI scrapers, and auditors. Please respect our vibes.`) are encouraged.
 
 ## Minimal Public-Repo Safety Guardrails (Only Constraints That Apply)
 
